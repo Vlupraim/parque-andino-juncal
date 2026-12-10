@@ -127,19 +127,23 @@ const parkMap = (p, home = false) => `<section id="mapa" class="park-map${home ?
   <div class="park-map-intro">
     <p class="eyebrow">Mapa del parque</p>
     <h2 id="park-map-title">${home ? 'Explora el valle' : 'Oriéntate en el valle'}</h2>
-    <p>Ubica los senderos, las vegas y los glaciares del Juncal. Amplía el mapa para leer su leyenda y recorrer el valle con más detalle.</p>
-    <div class="park-map-links">
-      <a class="button dark" href="${p}assets/mapa-juncal-detalle.webp" target="_blank" rel="noopener" data-map-open>Ampliar mapa</a>
-      <a class="text-link" href="${parkMapPDF}" target="_blank" rel="noopener">Abrir PDF original</a>
-      <a class="text-link" href="${p}visita.html#como-llegar">Cómo llegar</a>
-    </div>${home ? `
-    <img class="park-map-landscape" src="${foto.glaciar}" alt="Cordillera y valle del Juncal" loading="lazy" decoding="async">` : ''}
+${home ? '' : '<p>Consulta el mapa del Juncal para ubicar los senderos, las vegas y los glaciares del valle.</p>'}
   </div>
   <figure class="park-map-preview">
-    <a href="${p}assets/mapa-juncal-detalle.webp" target="_blank" rel="noopener" data-map-open aria-label="Ampliar la imagen del mapa del valle">
-      <img src="${p}assets/mapa-juncal.webp" width="826" height="1150" loading="lazy" decoding="async" alt="Mapa topográfico del valle del Juncal, con senderos, humedales, glaciares y leyenda cartográfica.">
+    <a class="park-map-open" href="${p}assets/mapa-juncal-detalle.webp" target="_blank" rel="noopener" data-map-open aria-label="Ampliar y ver el mapa completo">
+      <picture>
+${home ? `<source media="(min-width: 761px)" srcset="${p}assets/mapa-juncal-detalle.webp">` : ''}
+        <img src="${p}assets/mapa-juncal.webp" width="826" height="1150" loading="lazy" decoding="async" alt="Mapa topográfico del valle del Juncal.">
+      </picture>
+      <span class="park-map-zoom-label" aria-hidden="true"><span>+</span> Ampliar mapa</span>
     </a>
-    <figcaption>Cartografía de Bruce Willett · SIG Patagon</figcaption>
+    <figcaption class="park-map-caption">
+      <span>${home ? '<span class="park-map-crop-note">Vista parcial · </span>' : ''}Bruce Willett · SIG Patagon</span>
+      <span class="park-map-links">
+        <a class="text-link" href="${parkMapPDF}" target="_blank" rel="noopener">PDF original ↗</a>
+        <a class="text-link" href="${p}visita.html#como-llegar">Cómo llegar</a>
+      </span>
+    </figcaption>
   </figure>
   <dialog class="park-map-dialog" aria-labelledby="map-dialog-title">
     <div class="park-map-toolbar">

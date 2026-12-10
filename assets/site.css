@@ -230,7 +230,8 @@ h2 { font-size: clamp(32px, 3.6vw, 50px); line-height: 1.12; letter-spacing: -.0
 .conservation-photo { position: absolute; inset: -12% 0; z-index: -2; background: url('https://parqueandinojuncal.cl/wp-content/uploads/2017/02/DSC_0057-Paris-C-Oct-2016_edit.jpg') center / cover; will-change: transform }
 .conservation::before { content: ''; position: absolute; inset: 0; z-index: -1;
   background:
-    linear-gradient(180deg, var(--paper), #f6f4ee55 16px, #f6f4ee00 52px, #f6f4ee00 calc(100% - 52px), #f6f4ee55 calc(100% - 16px), var(--paper)),
+    linear-gradient(180deg, var(--paper) 0, #b6bab2 7px, #59645fef 23px, #32423d9c 55px, #32423d00 140px,
+      #32423d00 calc(100% - 134px), #32423da6 calc(100% - 56px), #59645ff0 calc(100% - 22px), #b6bab2 calc(100% - 7px), var(--paper) 100%),
     radial-gradient(ellipse 60% 52% at 50% 50%, #0d221c8c, #0d221c40 70%, #0d221c1a) }
 .conservation .eyebrow { color: #f1d9a8; text-shadow: 0 1px 8px #0006 }
 .conservation h2 { max-width: 21ch; margin-inline: auto; font-size: clamp(36px, 4.8vw, 62px); text-shadow: 0 2px 24px #0005 }
@@ -889,18 +890,32 @@ html.veil-arrive::before { content: ''; position: fixed; inset: 0; z-index: 998;
   display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1fr); align-items: center;
   gap: clamp(24px, 5vw, 72px); margin-block: clamp(48px, 7vw, 96px);
 }
-.park-map--home { padding: clamp(20px, 4vw, 48px); background: var(--soft); border: 1px solid var(--line); border-radius: 24px }
+.park-map--home { display: block; width: min(1440px, calc(100% - 2 * clamp(20px, 6vw, 80px))) }
+.park-map--home .park-map-intro { margin-bottom: 24px }
+.park-map--home h2 { font-size: clamp(40px, 6vw, 86px); margin: 0; text-wrap: initial }
+.park-map--home .park-map-preview { max-width: none }
+.park-map--home .park-map-open { padding: 0; overflow: hidden; border-radius: 10px }
+@media (min-width: 761px) {
+  .park-map--home .park-map-preview img { aspect-ratio: 16 / 9; object-fit: cover; object-position: center 73%; border-radius: 0 }
+}
 .park-map-intro .eyebrow, .visit-resources .eyebrow { color: var(--forest); margin-bottom: 8px }
 .park-map h2, .visit-resources h2 { font-size: clamp(32px, 4.3vw, 55px); line-height: 1.08; margin-bottom: 16px }
 .park-map-intro > p:not(.eyebrow) { color: var(--body); max-width: 45ch }
 .park-map-links, .visit-weather-links { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 18px }
 .park-map-links .text-link, .visit-weather-links .text-link { color: var(--forest) }
-.park-map-landscape { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; margin-top: 26px; border-radius: 14px }
 .park-map-preview { margin: 0; max-width: 500px; width: 100%; justify-self: center }
-.park-map-preview a { display: block; border-radius: 12px; background: #fff; padding: 6px; border: 1px solid var(--line); cursor: zoom-in }
+.park-map-open { position: relative; display: block; border-radius: 12px; background: #fff; padding: 6px; border: 1px solid var(--line); cursor: zoom-in }
 .park-map-preview img { display: block; width: 100%; height: auto; border-radius: 7px }
-.park-map-preview figcaption { color: var(--body); text-align: center; font-size: .8125rem; margin-top: 8px }
-.park-map-preview a:hover, .park-map-preview a:focus-visible { outline: 2px solid var(--forest); outline-offset: 3px }
+.park-map-preview picture { display: block }
+.park-map-caption { color: var(--body); font-size: .875rem; margin-top: 10px; display: flex; flex-wrap: wrap;
+  align-items: center; justify-content: space-between; gap: 4px 16px }
+.park-map-links { margin-top: 0 }
+.park-map-links a { min-height: 44px; display: inline-flex; align-items: center }
+.park-map-zoom-label { position: absolute; right: 10px; bottom: 10px; display: inline-flex; align-items: center;
+  gap: 7px; min-height: 44px; padding: 5px 12px; border: 1px solid #ffffff45; border-radius: 8px;
+  background: #16302af5; color: #fff; font-size: .875rem; font-weight: 600 }
+.park-map-zoom-label span { font-size: 1.25rem; line-height: 1 }
+.park-map-open:hover, .park-map-open:focus-visible { outline: 2px solid var(--forest); outline-offset: 3px }
 .park-map-dialog {
   width: min(1160px, calc(100% - 20px)); height: min(900px, calc(100% - 20px));
   padding: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 18px;
@@ -946,7 +961,7 @@ html:has(.park-map-dialog[open]) { overflow-y: hidden }
 .visit-doc-card a:hover, .visit-doc-card a:focus-visible { text-decoration: underline; text-underline-offset: .2em }
 .visit-doc-card a span { flex: none; color: var(--ink); background: var(--soft); border-radius: 6px; padding: 2px 7px; font-size: .75rem }
 
-@media (max-width: 720px) {
+@media (max-width: 760px) {
   .park-map, .visit-doc-grid { grid-template-columns: minmax(0, 1fr) }
-  .park-map-landscape { display: none }
+  .park-map-crop-note { display: none }
 }
