@@ -135,21 +135,46 @@ const parkMap = (p, home = false) => `<section id="mapa" class="park-map${home ?
 ${home ? '' : '<p>Consulta el mapa del Juncal para ubicar los senderos, las vegas y los glaciares del valle.</p>'}
   </div>
   <figure class="park-map-preview">
-    <a class="park-map-open" href="${p}assets/mapa-juncal-detalle.webp" target="_blank" rel="noopener" data-map-open aria-label="Ampliar y ver el mapa completo">
+    <div class="atlas-frame">
+      <div class="atlas-canvas" data-atlas-canvas aria-hidden="true" inert></div>
+      <a class="park-map-open" data-atlas-fallback href="${p}assets/mapa-juncal-detalle.webp" target="_blank" rel="noopener" data-map-open aria-label="Ampliar y ver el mapa completo">
       <picture>
 <source media="(min-width: 761px)" srcset="${p}assets/mapa-juncal-detalle.webp">
         <img src="${p}assets/mapa-juncal.webp" width="826" height="1150" loading="lazy" decoding="async" alt="Mapa topográfico del valle del Juncal.">
       </picture>
       <span class="park-map-zoom-label" aria-hidden="true"><span>+</span> Ampliar mapa</span>
-    </a>
+      </a>
+    </div>
     <figcaption class="park-map-caption">
-      <span><span class="park-map-crop-note">Vista parcial · </span>Bruce Willett · SIG Patagon</span>
+      <span data-atlas-fallback><span class="park-map-crop-note">Vista parcial · </span>Bruce Willett · SIG Patagon</span>
       <span class="park-map-links">
+        <a class="text-link" href="${p}assets/mapa-juncal-detalle.webp" target="_blank" rel="noopener" data-map-open>Ver mapa original</a>
         <a class="text-link" href="${parkMapPDF}" target="_blank" rel="noopener">PDF original ↗</a>
         <a class="text-link" href="${p}visita.html#como-llegar">Cómo llegar</a>
       </span>
     </figcaption>
   </figure>
+  <div class="atlas-legend" data-atlas-legend hidden aria-labelledby="atlas-legend-title">
+    <fieldset>
+      <legend id="atlas-legend-title">Leyenda del mapa</legend>
+      <div class="atlas-layers">
+        <label><input type="checkbox" data-atlas-layer="senderos" checked> <span class="atlas-key atlas-key--trail" aria-hidden="true"></span> Senderos de referencia</label>
+        <label><input type="checkbox" data-atlas-layer="agua" checked> <span class="atlas-key atlas-key--water" aria-hidden="true"></span> Ríos y esteros</label>
+        <label><input type="checkbox" data-atlas-layer="vegas" checked> <span class="atlas-key atlas-key--wetland" aria-hidden="true"></span> Vegas</label>
+        <label><input type="checkbox" data-atlas-layer="glaciar" checked> <span class="atlas-key atlas-key--glacier" aria-hidden="true"></span> Glaciar</label>
+      </div>
+    </fieldset>
+    <div class="atlas-place-panel">
+      <h3>Explora por lugar</h3>
+      <div class="atlas-places" data-atlas-places></div>
+      <button type="button" class="atlas-reset" data-atlas-reset>Ver todo el valle</button>
+      <p class="atlas-detail" data-atlas-detail aria-live="polite" hidden></p>
+    </div>
+    <p class="atlas-note">Mapa de orientación. Confirma las condiciones de los senderos con el parque antes de salir.
+      <a href="https://www.openstreetmap.org/copyright">Datos © OpenStreetMap</a> · <a href="https://registry.opendata.aws/terrain-tiles/">Relieve Mapzen / USGS</a> · <a href="${p}assets/cartografia-juncal.geojson" download>Capas GeoJSON</a>.</p>
+  </div>
+  <p class="sr-only" role="status" data-atlas-status></p>
+  <script src="${p}assets/mapa-interactivo.js" defer></script>
   <dialog class="park-map-dialog" aria-labelledby="map-dialog-title">
     <div class="park-map-toolbar">
       <h3 id="map-dialog-title">Mapa del valle</h3>
@@ -605,7 +630,7 @@ writeFileSync(indexFile, index);
 
 // Huella de versión en los CSS y JS propios (?v=…): cambia con el contenido, así ningún navegador
 // mezcla un HTML nuevo con un CSS o JS viejo guardado en caché.
-const assetNames = ['site.css', 'site.js', 'ave-juncal.js', 'logo-juncal-data.js', 'noticias-data.js'];
+const assetNames = ['site.css', 'site.js', 'mapa-interactivo.js', 'ave-juncal.js', 'logo-juncal-data.js', 'noticias-data.js'];
 const hashes = Object.fromEntries(assetNames.map(name =>
   [name, createHash('sha1').update(readFileSync(join(root, 'assets', name))).digest('hex').slice(0, 8)]));
 for (const file of ['index.html', ...out]) {
