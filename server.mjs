@@ -11,13 +11,15 @@ const types = {
   '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.ico': 'image/x-icon', '.json': 'application/json; charset=utf-8', '.webmanifest': 'application/manifest+json'
 };
 // Solo se publica el sitio: ni archivos ocultos ni herramientas ni el propio servidor.
+const prototype = /^(?:guardaparque(?:\.html|-sw\.js|\.webmanifest)|assets\/(?:boleto(?:-firma-demo)?\.js|guardaparque\.js|icono-guardaparque\.svg|cancelaciones\.json|(?:pagos|vendor)\/.*))$/i;
 const blocked = /(^|\/)(\.|_tools|node_modules|referencias)|^\/(server\.mjs|package\.json)$/;
 
 createServer(async (req, res) => {
   let path = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
   if (path.endsWith('/')) path += 'index.html';
   const file = normalize(join(root, path));
-  if (!file.startsWith(root) || blocked.test(path)) return send(res, 404);
+  const relative = file.slice(root.length).replaceAll("\\", "/");
+  if (!file.startsWith(root) || blocked.test("/" + relative) || prototype.test(relative)) return send(res, 404);
   try {
     const body = await readFile(file);
     res.writeHead(200, {

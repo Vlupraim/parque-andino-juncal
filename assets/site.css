@@ -2,21 +2,33 @@
 :root {
   --ink: #16302a; --body: #55635e; --paper: #f6f4ee; --soft: #ebe8de; --line: #d8d3c4;
   --forest: #1f4a3d; --glacier: #cfe3e6; --ochre: #b8863b;
+  --utility-height: 38px; --editorial: 'Jost', var(--sans);
   --ease: cubic-bezier(.22,1,.36,1);
   --sans: 'IBM Plex Sans', system-ui, sans-serif; --serif: 'EB Garamond', Garamond, Georgia, serif;
 }
 * { box-sizing: border-box }
-html { scroll-behavior: smooth; scroll-padding-top: 100px; overflow-x: clip }
+html { scroll-behavior: smooth; scroll-padding-top: calc(100px + var(--utility-height)); overflow-x: clip }
 body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.65 var(--sans); -webkit-font-smoothing: antialiased }
 a { color: inherit; text-decoration: none }
 h1, h2, h3, p { margin: 0 }
 h1, h2, h3 { font-family: var(--serif); font-weight: 500 }
 .wrap { width: min(1200px, calc(100% - 96px)); margin-inline: auto }
-.eyebrow { font-size: 12px; letter-spacing: .2em; text-transform: uppercase; font-weight: 500 }
+.eyebrow { font: 700 12px/1.5 var(--editorial); letter-spacing: .2em; text-transform: uppercase }
+
+.utility-bar { position: fixed; inset: 0 0 auto; z-index: 101; background: #141614; color: #f6f4ee }
+.utility-inner { display: flex; justify-content: flex-end; align-items: stretch; gap: clamp(14px, 3vw, 32px);
+  width: min(1200px, calc(100% - 48px)); min-height: var(--utility-height); margin-inline: auto }
+.utility-inner a { display: inline-flex; align-items: center; font-size: .8125rem; letter-spacing: .025em }
+.utility-inner a:hover, .utility-inner a:focus-visible { color: var(--glacier); text-decoration: underline; text-underline-offset: .25em }
+.utility-inner a:focus-visible { outline: 1px solid currentColor; outline-offset: 2px }
+@media (max-width: 900px) {
+  :root { --utility-height: 44px }
+  .utility-inner { width: calc(100% - 24px); justify-content: space-evenly; gap: 8px }
+}
 
 /* ───────── Barra: nace integrada; a los 72px se desprende como cápsula de vidrio ───────── */
 .pillbar {
-  position: fixed; top: 0; left: 50%; z-index: 100;
+  position: fixed; top: var(--utility-height); left: 50%; z-index: 100;
   width: 100%; border-radius: 0; isolation: isolate;
   transform: translateX(-50%);
   transition: top 650ms var(--ease), width 650ms var(--ease), border-radius 650ms var(--ease), box-shadow 650ms;
@@ -55,7 +67,7 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 500 }
   border: 1px solid #ffffff65; background: #ffffff12; color: #fff; transition: background .35s, border-color .35s, color .35s }
 .nav-cta:hover { background: #ffffff26 }
 
-.pillbar.nav-detached { top: 18px; width: min(1280px, calc(100% - 48px)); border-radius: 999px; box-shadow: 0 16px 40px -20px #0a2a2066 }
+.pillbar.nav-detached { top: calc(var(--utility-height) + 18px); width: min(1280px, calc(100% - 48px)); border-radius: 999px; box-shadow: 0 16px 40px -20px #0a2a2066 }
 .pillbar.nav-detached::before, .pillbar.nav-detached .glass-bg::after { opacity: 1 }
 .pillbar.nav-detached .glass-bg { background: rgb(255 255 255 / 8%); backdrop-filter: blur(8px) saturate(125%); -webkit-backdrop-filter: blur(8px) saturate(125%);
   box-shadow: inset 0 1px 1px #ffffffcc, inset 0 -1px 1px #ffffff66 }
@@ -71,7 +83,7 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 500 }
 .pillbar.nav-detached:not(.on-light) .nav-links a, .pillbar.nav-detached:not(.on-light) summary { text-shadow: 0 1px 3px #001a2680 }
 .pillbar.nav-releasing { animation: nav-release 850ms both }
 /* Variante anclada: al desacoplarse queda sellada arriba, de borde a borde, con el mismo vidrio y rebote. */
-.pillbar.nav-anchored.nav-detached { top: 0; width: 100%; border-radius: 0; box-shadow: 0 14px 34px -22px #0a2a2066 }
+.pillbar.nav-anchored.nav-detached { top: var(--utility-height); width: 100%; border-radius: 0; box-shadow: 0 14px 34px -22px #0a2a2066 }
 .pillbar.nav-anchored.nav-detached::before { padding: 0 0 1px; background: linear-gradient(90deg, #ffffff30, #ffffffb3 30%, #ffffffb3 70%, #ffffff30) }
 /* El vidrio se extiende fuera de pantalla arriba y a los lados: así el desenfoque no deja un corte duro y se funde hacia arriba. */
 .pillbar.nav-anchored.nav-detached .glass-bg { inset: -40px -40px 0; box-shadow: none }
@@ -103,7 +115,7 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 500 }
 .hero-photo { position: absolute; inset: 0; z-index: -3; background: center / cover no-repeat; opacity: 0; transform: scale(1.005) }
 .hero-photo.is-first { opacity: 1 }
 .hero-wash { position: absolute; inset: 0; z-index: -2; background: linear-gradient(180deg, #0b1f1a99, #0b1f1a59 35%, #0b1f1a73 70%, #0b1f1acc) }
-.hero-content { text-align: center; max-width: 860px; padding: 120px 24px 80px }
+.hero-content { text-align: center; max-width: 860px; padding: calc(120px + var(--utility-height)) 24px 80px }
 .hero .eyebrow { color: var(--glacier) }
 .hero h1 { font-size: clamp(44px, 6vw, 86px); line-height: 1.05; letter-spacing: -.02em; margin: 24px 0; text-wrap: balance }
 .hero p.lead { font-size: clamp(18px, 1.6vw, 22px); color: #e4ece8; max-width: 640px; margin-inline: auto }
@@ -358,7 +370,9 @@ h2 { font-size: clamp(32px, 3.6vw, 50px); line-height: 1.12; letter-spacing: -.0
 
 @media (max-width: 900px) {
   .status { margin-top: -60px; background: linear-gradient(180deg, transparent 60px, var(--paper) 60px) }
-  .status-card { grid-template-columns: 1fr; gap: 22px; padding: 24px }
+  .status-card { grid-template-columns: minmax(0, 1fr); gap: 22px; padding: 24px }
+  .status-title { white-space: normal }
+  .drone-alert { grid-template-columns: auto minmax(0, 1fr); gap: 14px; padding: 20px; overflow-wrap: anywhere }
   .status-facts { justify-content: flex-start; flex-wrap: wrap; gap: 14px 0 }
   .status-facts div:first-child { padding-left: 0 }
   .hero .hero-caption { bottom: 84px } .hero .hero-motion-toggle { bottom: 76px }
@@ -372,7 +386,7 @@ h2 { font-size: clamp(32px, 3.6vw, 50px); line-height: 1.12; letter-spacing: -.0
 @media (max-width: 900px) {
   .wrap, .nav-inner { width: calc(100% - 40px) }
   .nav-links, .nav-cta { display: none }
-  .pillbar.nav-detached { top: 12px; width: calc(100% - 24px) }
+  .pillbar.nav-detached { top: calc(var(--utility-height) + 12px); width: calc(100% - 24px) }
   .g2, .g3, .g4, .split, .booking, .stats, .sitemap { grid-template-columns: 1fr }
   .rules { grid-template-columns: repeat(3, 1fr) }
   .split { gap: 32px }
@@ -400,7 +414,7 @@ html.veil-arrive::before { content: ''; position: fixed; inset: 0; z-index: 998;
 
 /* ───────── Páginas interiores ───────── */
 .hero.hero--page { height: 68svh; min-height: 480px }
-.hero--page .hero-content { padding: 140px 24px 70px }
+.hero--page .hero-content { padding: calc(140px + var(--utility-height)) 24px 70px }
 .hero--page h1 { font-size: clamp(42px, 5.4vw, 78px) }
 .hero--page .crumbs { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--glacier) }
 .hero--page .crumbs a { color: inherit; border-bottom: 1px solid #ffffff55 }
@@ -514,8 +528,9 @@ html.veil-arrive::before { content: ''; position: fixed; inset: 0; z-index: 998;
 .footer-bottom a { color: #b9c9c1 }
 
 @media (max-width: 900px) {
-  .support-grid, .contact-grid, .contact-lines, .page-next { grid-template-columns: 1fr }
-  .footer-top { grid-template-columns: 1fr 1fr } .footer-brand { grid-column: 1 / -1 }
+  .support-grid, .contact-grid, .contact-side, .contact-lines, .page-next { grid-template-columns: minmax(0, 1fr) }
+  .contact-lines a, .site-footer a { overflow-wrap: anywhere }
+  .footer-top { grid-template-columns: repeat(2, minmax(0, 1fr)) } .footer-brand { grid-column: 1 / -1 }
   .footer-cta { flex-direction: column; align-items: flex-start }
   .press-item { grid-template-columns: 1fr; gap: 8px }
   .figure { margin-inline: 0 }
@@ -857,3 +872,9 @@ html.veil-arrive::before { content: ''; position: fixed; inset: 0; z-index: 998;
 .hero:not(.is-settled) .hero-controls { transform: translateY(84px) }
 @media (max-width: 900px) { .hero:not(.is-settled) .hero-controls { transform: translateY(50px) } }
 @media (prefers-reduced-motion: reduce) { .hero:not(.hero--page) .hero-content, .hero-controls { transition: none } }
+
+.visit-resource { margin-top: clamp(64px, 9vw, 100px) }
+.visit-resource a.button { margin-top: 12px; color: #fff; text-decoration: none }
+.visit-docs { margin-block: 16px 28px }
+.visit-docs li { padding-block: 5px }
+.visit-docs span { white-space: nowrap }

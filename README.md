@@ -1,17 +1,14 @@
 # Parque Andino Juncal · Maqueta del rediseño
 
-Maqueta del nuevo sitio de [parqueandinojuncal.cl](https://parqueandinojuncal.cl): hero con diapositivas, barra de vidrio anclada, logo con pájaro animado cuadro a cuadro, reservador con total en vivo y bloques de contenido.
+Maqueta del nuevo sitio de [parqueandinojuncal.cl](https://parqueandinojuncal.cl): hero con diapositivas, barra de accesos rápidos, menú de vidrio anclado, logo con pájaro animado cuadro a cuadro y bloques de contenido.
 
 ## Páginas
 
-- `index.html`: portada (hero, reserva, tarifas, reglas, noticias, apoyo y contacto).
+- `index.html`: portada (hero, tarifas, reglas, noticias, apoyo y contacto).
 - Páginas interiores con el contenido real del sitio original: `el-parque`, `conservacion`, `visita`, `actividades` (y 6 más en `actividades/`), `noticias` (y 5 más en `noticias/`), `apoya`, `preguntas-frecuentes` y `terminos`.
 - `concepto-logo.html`: explicación del logo y la animación del pájaro, para el cliente.
-- `guardaparque.html`: herramienta del guardaparque (se instala en el teléfono y funciona sin internet). Escanea el QR del ticket, verifica su firma, revisa fecha, cancelaciones y entradas repetidas, y registra ingresos y cobros. Ingreso de la maqueta: RUT 11.111.111-1, clave 1911. Se llega desde «Acceso personal» en el pie del sitio.
 
-### Tickets firmados
-
-El QR del ticket lleva los datos de la reserva firmados con ECDSA P-256 (`assets/boleto.js`), y el guardaparque los verifica con la clave pública, sin conexión. En la maqueta la firma se hace en el navegador con `assets/boleto-firma-demo.js`: **en producción esa clave privada vive solo en el servidor** y ese archivo se elimina. Las cancelaciones se descargan desde `assets/cancelaciones.json` (en producción, desde el servidor).
+El flujo de reservas, pago y QR está pausado. La versión anterior del reservador y la herramienta de guardaparques se conservan en el historial de Git. La herramienta y sus recursos quedan fuera de la publicación del sitio.
 
 Las páginas interiores, y el header y el pie que comparten con la portada, se generan con:
 
@@ -50,6 +47,6 @@ Tipografías: EB Garamond y Montserrat (licencia SIL OFL), en `_tools/fonts`.
 
 ## Pendiente
 
-Las fotos son las del sitio actual, enlazadas desde parqueandinojuncal.cl. Los cupos del calendario de reserva son de ejemplo y el pago todavía no está conectado.
+Las fotos son las del sitio actual, enlazadas desde parqueandinojuncal.cl. El mapa y las guías enlazan a los PDF publicados por el parque.
 
 `privacidad.html` es un borrador alineado con la Ley 21.719: falta completar el RUT, el domicilio y los plazos de conservación, y que lo revise un abogado antes de publicarlo.

@@ -25,9 +25,12 @@ jobs:
       - uses: actions/checkout@v4
       - name: Reunir solo los archivos del sitio
         run: |
-          mkdir _site
-          cp *.html guardaparque-sw.js guardaparque.webmanifest _site/
-          cp -r assets actividades noticias _site/
+          mkdir -p _site/assets
+          for page in *.html; do
+            if [ "$page" != guardaparque.html ]; then cp "$page" _site/; fi
+          done
+          cp -r actividades noticias _site/
+          cp assets/{ave-juncal.js,logo-juncal-blanco.svg,logo-juncal-data.js,noticias-data.js,site.css,site.js} _site/assets/
           touch _site/.nojekyll
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

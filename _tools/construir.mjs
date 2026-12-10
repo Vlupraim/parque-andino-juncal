@@ -39,14 +39,22 @@ const head = (p, title, description) => `<!doctype html>
 <meta name="description" content="${description}">
 <script>try{if(sessionStorage.getItem('paj-veil'))document.documentElement.classList.add('veil-arrive')}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=Jost:wght@700&amp;display=swap" rel="stylesheet">
 <link rel="icon" href="${p}assets/favicon.svg?v=2" type="image/svg+xml">
 <link rel="stylesheet" href="${p}assets/site.css">
 </head>
 <body>
 `;
 
-export const header = p => `<header class="pillbar nav-anchored" id="mainNav">
+export const header = p => `<nav class="utility-bar" aria-label="Accesos rápidos">
+  <div class="utility-inner">
+    <a href="${p}noticias.html">Noticias</a>
+    <a href="${p}visita.html#mapa">Mapa</a>
+    <a href="${p}visita.html#documentos">Documentos</a>
+    <a href="https://www.instagram.com/parqueandinojuncal/">Instagram</a>
+  </div>
+</nav>
+<header class="pillbar nav-anchored" id="mainNav">
   <span class="glass-bg" aria-hidden="true"></span>
   <div class="nav-inner">
     <a class="brand" href="${p}index.html" aria-label="Parque Andino Juncal, inicio">
@@ -58,7 +66,7 @@ export const header = p => `<header class="pillbar nav-anchored" id="mainNav">
       <a href="${p}actividades.html">Actividades</a>
       <details class="nav-dropdown"><summary>Apoya<span class="nav-chevron"></span></summary><div class="nav-dropdown-panel"><a href="${p}apoya.html#donacion">Donación</a><a href="${p}apoya.html#voluntariado">Voluntariado</a></div></details>
     </nav>
-    <a href="${p}index.html#reservar" class="nav-cta" data-magnetic><span class="magnetic-label">Reservar visita</span></a>
+    <a href="${p}visita.html" class="nav-cta" data-magnetic><span class="magnetic-label">Planifica tu visita</span></a>
     <button class="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span></button>
   </div>
 </header>`;
@@ -68,7 +76,7 @@ export const footer = p => `<footer class="site-footer">
     <div class="footer-top">
       <div class="footer-brand">
         <img class="footer-logo" src="${p}assets/logo-juncal-blanco.svg" alt="Parque Andino Juncal">
-        <p>Área Protegida Privada y sitio Ramsar en la cabecera del río Aconcagua. Cuidada por la familia Kenrick desde 1911.</p>
+        <p>Área Protegida Privada y sitio Ramsar en la cabecera del río Aconcagua. En terrenos de la familia Kenrick desde 1911.</p>
       </div>
       <div><h4>El parque</h4><ul><li><a href="${p}el-parque.html">Historia</a></li><li><a href="${p}conservacion.html">Conservación</a></li><li><a href="${p}actividades.html">Actividades</a></li><li><a href="${p}noticias.html">Noticias y prensa</a></li></ul></div>
       <div><h4>Visita</h4><ul><li><a href="${p}visita.html#tarifas">Tarifas</a></li><li><a href="${p}visita.html#como-llegar">Cómo llegar</a></li><li><a href="${p}visita.html#reglamento">Reglamento</a></li><li><a href="${p}preguntas-frecuentes.html">Preguntas frecuentes</a></li></ul></div>
@@ -76,11 +84,11 @@ export const footer = p => `<footer class="site-footer">
     </div>
     <div class="footer-cta">
       <p>De viernes a domingo se ingresa solo con reserva.</p>
-      <a class="button" href="${p}index.html#reservar" data-magnetic><span class="magnetic-label">Reservar visita</span></a>
+      <a class="button" href="mailto:info@parqueandinojuncal.cl" data-magnetic><span class="magnetic-label">Consultar disponibilidad</span></a>
     </div>
     <div class="footer-bottom">
       <span>© 2026 Parque Andino Juncal · Comunidad Kenrick Lyon</span>
-      <span><a href="${p}privacidad.html">Privacidad y datos personales</a> · <a href="${p}terminos.html">Términos y condiciones</a> · <a class="staff-link" href="${p}guardaparque.html" rel="nofollow">Acceso personal</a></span>
+      <span><a href="${p}privacidad.html">Privacidad y datos personales</a> · <a href="${p}terminos.html">Términos y condiciones</a></span>
     </div>
   </div>
 </footer>`;
@@ -274,7 +282,7 @@ out.push(page('visita.html', {
       <div class="price-row"><span class="name">Backcountry<small>zonas no habilitadas</small></span><span class="dots"></span><span class="amount">$2.000 <em>/ noche</em></span></div>
       <div class="price-row"><span class="name">Refugio del Arriero<small>habitación hasta 3 personas · comedor con cocina, gas y vajilla · check-in 15:00, check-out 12:00</small></span><span class="dots"></span><span class="amount">$50.000</span></div></div>
   </div>
-  <div class="prices-cta" data-reveal><a class="button dark" href="${p}index.html#reservar" data-magnetic><span class="magnetic-label">Reservar visita</span></a></div>
+  <div class="prices-cta" data-reveal><a class="button dark" href="mailto:info@parqueandinojuncal.cl" data-magnetic><span class="magnetic-label">Consultar disponibilidad</span></a></div>
 </section>
 <section id="empresas" class="prose" style="margin-top:100px">
   <h2 data-reveal>Empresas, fotografía comercial y drones</h2>
@@ -285,10 +293,28 @@ out.push(page('visita.html', {
   <h2 data-reveal>Cómo llegar</h2>
   <p data-reveal>El refugio de Los Hornitos, sede del parque, está a 9 kilómetros de la ruta CH-60 a Mendoza, camino a Portillo, en la V Región. Por lo general los autos bajos llegan en verano; el camino es público y su estado depende del clima.</p>
   <p data-reveal>En transporte público: bus o colectivo a Río Blanco, luego hasta la Curva Cero y 9 km a pie por camino de ripio.</p>
-  <div class="map-frame" data-reveal style="height:380px"><iframe title="Mapa del Parque Andino Juncal" loading="lazy" src="https://www.google.com/maps?q=Parque+Andino+Juncal&amp;z=11&amp;output=embed"></iframe></div>
+  <div class="map-frame" data-reveal style="height:380px"><iframe title="Mapa de acceso por carretera al Parque Andino Juncal" loading="lazy" src="https://www.google.com/maps?q=Parque+Andino+Juncal&amp;z=11&amp;output=embed"></iframe></div>
   <p data-reveal><a href="https://parqueandinojuncal.cl/wp-content/uploads/2017/03/Como-llegar-al-Parque-Andino-Juncal-2019-2020.pdf" target="_blank" rel="noopener">Descargar la guía «Cómo llegar» (PDF) ↗</a></p>
   <h3 data-reveal>Horarios</h3>
   <p data-reveal>Lunes a viernes de 8:00 a 20:00; sábados y domingos de 7:00 a 20:00, cuando se abre y se cierra la barrera sobre el Estero Mardones. El parque cierra en invierno: la nieve lo cubre de junio a septiembre.</p>
+</section>
+<section id="mapa" class="prose visit-resource">
+  <h2 data-reveal>Mapa del parque</h2>
+  <p data-reveal>Consulta el mapa que publica el parque para orientarte dentro del valle. Para ubicar la entrada y revisar el trayecto hasta Los Hornitos, consulta <a href="#como-llegar">Cómo llegar</a>.</p>
+  <a class="button dark" href="https://ugc.production.linktr.ee/b4ea300e-ee8f-43ed-9dcf-5b60faec66b5_Mapa-Juncal.pdf">Abrir mapa del parque (PDF)</a>
+</section>
+<section id="documentos" class="prose visit-resource">
+  <h2 data-reveal>Documentos para la visita</h2>
+  <p data-reveal>Guías y protocolos publicados por el equipo del parque.</p>
+  <ul class="visit-docs">
+    <li><a href="https://ugc.production.linktr.ee/7f3f35e3-4e33-4f26-b376-884680aab317_INFO-PAJ.pdf">Recomendaciones para la visita <span>(PDF)</span></a></li>
+    <li><a href="https://ugc.production.linktr.ee/260522b5-c53d-4c0f-88db-fa958042431e_INFORMATION.pdf">Visitor information (English) <span>(PDF)</span></a></li>
+    <li><a href="https://ugc.production.linktr.ee/7ebb94e8-b508-4738-ac9e-e24174b11ce2_Protocolo-de-seguridad-grupos-de-turismo.pdf">Protocolo para grupos de turismo <span>(PDF)</span></a></li>
+    <li><a href="https://ugc.production.linktr.ee/c2e2c24a-333d-464c-a0e1-785eb393fd02_Protocolo-para-Backcountry.pdf">Protocolo de montañismo y sectores no habilitados <span>(PDF)</span></a></li>
+    <li><a href="https://ugc.production.linktr.ee/ea40d57b-f276-49b8-9374-7e9f19a90149_Folleto-PAJ-digital.pdf">Folleto institucional del parque <span>(PDF)</span></a></li>
+  </ul>
+  <h3>Clima y acceso</h3>
+  <p>Revisa el <a href="https://www.mountain-forecast.com/peaks/Nevado-Juncal/forecasts/3500">pronóstico de montaña</a> y confirma el estado del acceso con el parque antes de salir. Si viajas por el paso fronterizo, revisa las <a href="https://www.instagram.com/pasoloslibertadores/">actualizaciones de Los Libertadores</a>.</p>
 </section>
 <section id="reglamento" class="prose" style="margin-top:100px">
   <h2 data-reveal>Reglamento</h2>
@@ -485,29 +511,16 @@ out.push(page('privacidad.html', {
 <h2>Qué datos tratamos y para qué</h2>
 <table>
   <tr><th>Cuándo</th><th>Datos</th><th>Para qué</th><th>Cuánto tiempo</th></tr>
-  <tr><td>Reserva</td><td>Nombre, RUT, correo, teléfono, fecha, número de visitantes y alojamiento.</td><td>Gestionar tu reserva, emitir tu entrada y controlar los cupos.</td><td>[pendiente, p. ej. 12 meses]; lo tributario, según exige la ley.</td></tr>
   <tr><td>Ficha del visitante</td><td>Itinerario y contacto de emergencia.</td><td>Tu seguridad en la montaña y la búsqueda en caso de emergencia.</td><td>Hasta el fin de la temporada.</td></tr>
-  <tr><td>Pago</td><td>Monto y estado del pago.</td><td>Confirmar tu reserva. Los datos de tu tarjeta o de tu banco los procesa el proveedor de pago que elijas (Webpay, Mercado Pago, Flow o Khipu); nosotros no los vemos ni los guardamos.</td><td>Según la normativa tributaria.</td></tr>
   <tr><td>Formulario de contacto</td><td>Nombre, correo y mensaje.</td><td>Responder tu consulta.</td><td>[pendiente, p. ej. 12 meses].</td></tr>
 </table>
-
-<h2 id="residencia">Comprobante de residencia</h2>
-<p>Para el descuento de residentes de las provincias de San Felipe y Los Andes puedes subir la foto de un documento con tu domicilio. Ese documento contiene datos personales, como tu nombre y tu dirección, por eso lo tratamos así:</p>
-<ul>
-  <li><b>Solo con tu consentimiento</b>, que das al marcar la casilla antes de subir la foto y que puedes retirar cuando quieras.</li>
-  <li><b>Una sola finalidad:</b> comprobar que vives en una de las 10 comunas con descuento. No la usamos para nada más, no la compartimos y no la usamos con fines comerciales.</li>
-  <li><b>Se analiza en tu dispositivo.</b> La foto no se envía a nuestros servidores ni a los de terceros, y no se guarda.</li>
-  <li><b>Se elimina al terminar el análisis.</b> La página borra la foto y el texto leído. Solo queda el resultado (sí o no, y la comuna), que se asocia a tu reserva para aplicar el descuento.</li>
-  <li><b>No es una decisión definitiva.</b> La revisión automática solo filtra fotos ilegibles. Si no aprueba, puedes acreditar tu residencia en la entrada y una persona lo revisa. En la entrada, el guardaparque mira tu carnet sin fotocopiarlo ni guardarlo.</li>
-</ul>
-<p>Si prefieres no subir ninguna foto, puedes mostrar el documento al llegar y se aplica igual el descuento.</p>
 
 <h2 id="contacto">Formulario de contacto</h2>
 <p>Usamos tu nombre y tu correo solo para responderte. No los agregamos a listas de correo sin tu autorización.</p>
 
 <h2>Navegación por el sitio</h2>
 <p>No usamos cookies de seguimiento ni de publicidad. El sitio guarda en tu navegador un único dato temporal, que se borra al cerrar la pestaña, para mostrar la transición entre páginas.</p>
-<p>Al cargar algunas partes del sitio, tu navegador se conecta a servicios de terceros, que pueden recibir tu dirección IP: Google Fonts (tipografías), Google Maps (el mapa de cómo llegar) y jsDelivr (la herramienta de lectura de documentos, solo si subes un comprobante).</p>
+<p>Al cargar algunas partes del sitio, tu navegador se conecta a servicios de terceros, que pueden recibir tu dirección IP: Google Fonts (tipografías) y Google Maps (el mapa de cómo llegar).</p>
 
 <h2>Tus derechos</h2>
 <p>Puedes pedirnos en cualquier momento <b>acceder</b> a tus datos, <b>rectificarlos</b>, <b>suprimirlos</b>, <b>oponerte</b> a su tratamiento, pedir su <b>portabilidad</b> o su <b>bloqueo temporal</b>, y retirar tu consentimiento. Escríbenos a <a href="mailto:info@parqueandinojuncal.cl">info@parqueandinojuncal.cl</a> con el asunto «Datos personales» y te responderemos dentro del plazo legal.</p>
@@ -515,7 +528,7 @@ out.push(page('privacidad.html', {
 
 <h2>Seguridad y menores de edad</h2>
 <p>Aplicamos medidas para proteger tus datos frente a accesos no autorizados, pérdida o alteración, y solo acceden a ellos las personas del parque que los necesitan para su trabajo.</p>
-<p>Los datos de niños y niñas los entrega el adulto responsable que hace la reserva, y solo se usan para su ingreso y su seguridad.</p>
+<p>Los datos de niños y niñas los entrega el adulto responsable, y solo se usan para su ingreso y su seguridad.</p>
 
 <h2>Cambios a esta política</h2>
 <p>Si cambiamos esta política, publicaremos la nueva versión en esta página con su fecha.</p>
@@ -538,7 +551,7 @@ writeFileSync(indexFile, index);
 
 // Huella de versión en los CSS y JS propios (?v=…): cambia con el contenido, así ningún navegador
 // mezcla un HTML nuevo con un CSS o JS viejo guardado en caché.
-const assetNames = ['site.css', 'site.js', 'ave-juncal.js', 'logo-juncal-data.js', 'noticias-data.js', 'boleto.js', 'boleto-firma-demo.js'];
+const assetNames = ['site.css', 'site.js', 'ave-juncal.js', 'logo-juncal-data.js', 'noticias-data.js'];
 const hashes = Object.fromEntries(assetNames.map(name =>
   [name, createHash('sha1').update(readFileSync(join(root, 'assets', name))).digest('hex').slice(0, 8)]));
 for (const file of ['index.html', ...out]) {
