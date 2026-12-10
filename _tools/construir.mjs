@@ -39,7 +39,7 @@ const head = (p, title, description) => `<!doctype html>
 <meta name="description" content="${description}">
 <script>try{if(sessionStorage.getItem('paj-veil'))document.documentElement.classList.add('veil-arrive')}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=Jost:wght@700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;display=swap" rel="stylesheet">
 <link rel="icon" href="${p}assets/favicon.svg?v=2" type="image/svg+xml">
 <link rel="stylesheet" href="${p}assets/site.css">
 </head>
@@ -268,7 +268,16 @@ ${next(p, [['el-parque.html', 'Conoce', 'La historia del parque', foto.porton], 
 out.push(page('visita.html', {
   title: 'Visita el parque', description: 'Tarifas, cómo llegar, horarios y reglamento del Parque Andino Juncal.',
   hero: { photo: foto.refugio, crumbs: 'Visita', title: 'Planifica tu visita', lead: 'De viernes a domingo se ingresa solo con reserva previa.' },
-  body: p => `<section id="tarifas">
+  body: p => `<section id="planifica" class="visit-planner" aria-labelledby="visit-planner-title">
+  <h2 id="visit-planner-title">Antes de subir al valle</h2>
+  <div class="visit-planner-grid">
+    <a href="#mapa"><h3>Mapa del parque</h3><p>Ubícate dentro del valle y consulta el mapa en PDF.</p></a>
+    <a href="#reglamento"><h3>Normas de visita</h3><p>Revisa cómo recorrer los senderos y proteger las vegas.</p></a>
+    <a href="#documentos"><h3>Guías y protocolos</h3><p>Consulta el equipo recomendado y los documentos para grupos.</p></a>
+    <a href="#clima-y-acceso"><h3>Clima y acceso</h3><p>Consulta el pronóstico y confirma las condiciones antes de salir.</p></a>
+  </div>
+</section>
+<section id="tarifas">
   <div class="center-head"><p class="eyebrow" data-reveal>Tarifas</p><h2 data-reveal>Precios por persona</h2><p data-reveal>La entrada al parque se paga aparte del alojamiento.</p></div>
   <div class="price-cols">
     <div class="price-list" data-reveal><h3>Entrada por el día</h3>
@@ -313,7 +322,7 @@ out.push(page('visita.html', {
     <li><a href="https://ugc.production.linktr.ee/c2e2c24a-333d-464c-a0e1-785eb393fd02_Protocolo-para-Backcountry.pdf">Protocolo de montañismo y sectores no habilitados <span>(PDF)</span></a></li>
     <li><a href="https://ugc.production.linktr.ee/ea40d57b-f276-49b8-9374-7e9f19a90149_Folleto-PAJ-digital.pdf">Folleto institucional del parque <span>(PDF)</span></a></li>
   </ul>
-  <h3>Clima y acceso</h3>
+  <h3 id="clima-y-acceso">Clima y acceso</h3>
   <p>Revisa el <a href="https://www.mountain-forecast.com/peaks/Nevado-Juncal/forecasts/3500">pronóstico de montaña</a> y confirma el estado del acceso con el parque antes de salir. Si viajas por el paso fronterizo, revisa las <a href="https://www.instagram.com/pasoloslibertadores/">actualizaciones de Los Libertadores</a>.</p>
 </section>
 <section id="reglamento" class="prose" style="margin-top:100px">

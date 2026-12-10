@@ -43,7 +43,7 @@ npm i --no-save potrace@2.1.8 opentype.js@1.3.4
 node _tools/hacer-logo.cjs
 ```
 
-Tipografías: EB Garamond y Montserrat (licencia SIL OFL), en `_tools/fonts`.
+Tipografías de la web: Jost 700 para títulos y etiquetas, IBM Plex Sans para el cuerpo y EB Garamond para citas, cifras y destacados. Jost se sirve desde `assets/fonts` bajo la licencia SIL OFL.
 
 ## Pendiente
 

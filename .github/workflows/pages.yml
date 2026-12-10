@@ -31,6 +31,7 @@ jobs:
           done
           cp -r actividades noticias _site/
           cp assets/{ave-juncal.js,logo-juncal-blanco.svg,logo-juncal-data.js,noticias-data.js,site.css,site.js} _site/assets/
+          cp -r assets/fonts _site/assets/
           touch _site/.nojekyll
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
