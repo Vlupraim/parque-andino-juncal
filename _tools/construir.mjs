@@ -49,6 +49,7 @@ const head = (p, title, description) => `<!doctype html>
 export const header = p => `<nav class="utility-bar" aria-label="Accesos rápidos">
   <div class="utility-inner">
     <a href="${p}noticias.html">Noticias</a>
+    <a href="${p}visita.html#clima-y-acceso">Clima</a>
     <a href="${p}index.html#mapa">Mapa</a>
     <a href="${p}visita.html#documentos">Documentos</a>
     <a href="https://www.instagram.com/parqueandinojuncal/">Instagram</a>
@@ -62,7 +63,7 @@ export const header = p => `<nav class="utility-bar" aria-label="Accesos rápido
     </a>
     <nav class="nav-links" aria-label="Principal">
       <details class="nav-dropdown"><summary>El Parque<span class="nav-chevron"></span></summary><div class="nav-dropdown-panel"><a href="${p}el-parque.html">Historia</a><a href="${p}conservacion.html">Conservación</a><a href="${p}noticias.html">Noticias</a><a href="${p}noticias.html#prensa">En la prensa</a></div></details>
-      <details class="nav-dropdown"><summary>Visita<span class="nav-chevron"></span></summary><div class="nav-dropdown-panel"><a href="${p}visita.html#tarifas">Tarifas</a><a href="${p}visita.html#como-llegar">Cómo llegar</a><a href="${p}visita.html#reglamento">Reglamento</a><a href="${p}preguntas-frecuentes.html">Preguntas frecuentes</a></div></details>
+      <details class="nav-dropdown"><summary>Visita<span class="nav-chevron"></span></summary><div class="nav-dropdown-panel"><a href="${p}index.html#tarifas">Tarifas</a><a href="${p}visita.html#como-llegar">Cómo llegar</a><a href="${p}visita.html#reglamento">Reglamento</a><a href="${p}preguntas-frecuentes.html">Preguntas frecuentes</a></div></details>
       <a href="${p}actividades.html">Actividades</a>
       <details class="nav-dropdown"><summary>Apoya<span class="nav-chevron"></span></summary><div class="nav-dropdown-panel"><a href="${p}apoya.html#donacion">Donación</a><a href="${p}apoya.html#voluntariado">Voluntariado</a></div></details>
     </nav>
@@ -79,7 +80,7 @@ export const footer = p => `<footer class="site-footer">
         <p>Área Protegida Privada y sitio Ramsar en la cabecera del río Aconcagua. En terrenos de la familia Kenrick desde 1911.</p>
       </div>
       <div><h4>El parque</h4><ul><li><a href="${p}el-parque.html">Historia</a></li><li><a href="${p}conservacion.html">Conservación</a></li><li><a href="${p}actividades.html">Actividades</a></li><li><a href="${p}noticias.html">Noticias y prensa</a></li></ul></div>
-      <div><h4>Visita</h4><ul><li><a href="${p}visita.html#tarifas">Tarifas</a></li><li><a href="${p}visita.html#como-llegar">Cómo llegar</a></li><li><a href="${p}visita.html#reglamento">Reglamento</a></li><li><a href="${p}preguntas-frecuentes.html">Preguntas frecuentes</a></li></ul></div>
+      <div><h4>Visita</h4><ul><li><a href="${p}index.html#tarifas">Tarifas</a></li><li><a href="${p}visita.html#como-llegar">Cómo llegar</a></li><li><a href="${p}visita.html#reglamento">Reglamento</a></li><li><a href="${p}preguntas-frecuentes.html">Preguntas frecuentes</a></li></ul></div>
       <div><h4>Contacto</h4><ul><li><a href="mailto:info@parqueandinojuncal.cl">info@parqueandinojuncal.cl</a></li><li><a href="https://www.instagram.com/parqueandinojuncal/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.facebook.com/parqueandinojuncal" target="_blank" rel="noopener">Facebook</a></li><li><a href="${p}apoya.html">Apoya al parque</a></li></ul></div>
     </div>
     <div class="footer-cta">
@@ -100,14 +101,18 @@ const scripts = (p, extra = '') => `${extra}<script src="${p}assets/logo-juncal-
 </html>
 `;
 
-const hero = (p, { photo, pos = 'center', crumbs, title, lead }) => `<section class="hero hero--page">
-  <div class="hero-photo is-first" style="background-image:url('${photo}');background-position:${pos}"></div>
+const hero = (p, { photo, pos = 'center', crumbs, title, lead, visitPhoto = false }) => `<section class="hero hero--page${visitPhoto ? ' hero--visit' : ''}">
+  ${visitPhoto ? `<picture class="hero-photo is-first hero-visit-photo">
+    <source media="(max-width: 760px)" srcset="${p}assets/nevado-juncal-1100.webp">
+    <img src="${p}assets/nevado-juncal-2400.webp" width="2400" height="1600" alt="Vista aérea del Nevado Juncal y sus glaciares" fetchpriority="high">
+  </picture>` : `<div class="hero-photo is-first" style="background-image:url('${photo}');background-position:${pos}"></div>`}
   <div class="hero-wash"></div>
   <div class="hero-content">
     <p class="crumbs"><a href="${p}index.html">Inicio</a>${crumbs ? ' · ' + crumbs : ''}</p>
     <h1>${title}</h1>
     ${lead ? `<p class="lead">${lead}</p>` : ''}
-  </div>
+  </div>${visitPhoto ? `
+  <p class="hero-photo-credit"><a href="https://commons.wikimedia.org/wiki/File:2019-10-31_13-51-30_Nevado_Juncal.jpg">Foto de WeHaKa</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · recorte web</p>` : ''}
 </section>`;
 
 const next = (p, items) => `<nav class="page-next" aria-label="Seguir explorando">${items.map(([href, label, title, photo]) =>
@@ -123,7 +128,7 @@ function page(file, { title, description, hero: h, body }) {
 }
 
 const parkMapPDF = 'https://ugc.production.linktr.ee/b4ea300e-ee8f-43ed-9dcf-5b60faec66b5_Mapa-Juncal.pdf';
-const parkMap = (p, home = false) => `<section id="mapa" class="park-map${home ? ' wrap park-map--home' : ''}" aria-labelledby="park-map-title">
+const parkMap = (p, home = false) => `<section id="mapa" class="park-map${home ? ' wrap park-map--home' : ' park-map--visit'}" aria-labelledby="park-map-title">
   <div class="park-map-intro">
     <p class="eyebrow">Mapa del parque</p>
     <h2 id="park-map-title">${home ? 'Explora el valle' : 'Oriéntate en el valle'}</h2>
@@ -132,13 +137,13 @@ ${home ? '' : '<p>Consulta el mapa del Juncal para ubicar los senderos, las vega
   <figure class="park-map-preview">
     <a class="park-map-open" href="${p}assets/mapa-juncal-detalle.webp" target="_blank" rel="noopener" data-map-open aria-label="Ampliar y ver el mapa completo">
       <picture>
-${home ? `<source media="(min-width: 761px)" srcset="${p}assets/mapa-juncal-detalle.webp">` : ''}
+<source media="(min-width: 761px)" srcset="${p}assets/mapa-juncal-detalle.webp">
         <img src="${p}assets/mapa-juncal.webp" width="826" height="1150" loading="lazy" decoding="async" alt="Mapa topográfico del valle del Juncal.">
       </picture>
       <span class="park-map-zoom-label" aria-hidden="true"><span>+</span> Ampliar mapa</span>
     </a>
     <figcaption class="park-map-caption">
-      <span>${home ? '<span class="park-map-crop-note">Vista parcial · </span>' : ''}Bruce Willett · SIG Patagon</span>
+      <span><span class="park-map-crop-note">Vista parcial · </span>Bruce Willett · SIG Patagon</span>
       <span class="park-map-links">
         <a class="text-link" href="${parkMapPDF}" target="_blank" rel="noopener">PDF original ↗</a>
         <a class="text-link" href="${p}visita.html#como-llegar">Cómo llegar</a>
@@ -304,39 +309,28 @@ ${next(p, [['el-parque.html', 'Conoce', 'La historia del parque', foto.porton], 
 }));
 
 out.push(page('visita.html', {
-  title: 'Visita el parque', description: 'Tarifas, cómo llegar, horarios y reglamento del Parque Andino Juncal.',
-  hero: { photo: foto.refugio, crumbs: 'Visita', title: 'Planifica tu visita', lead: 'De viernes a domingo se ingresa solo con reserva previa.' },
+  title: 'Visita el parque', description: 'Mapa, acceso, clima, guías y reglamento para visitar el Parque Andino Juncal.',
+  hero: { visitPhoto: true, crumbs: 'Visita', title: 'Planifica tu visita', lead: 'De viernes a domingo se ingresa solo con reserva previa.' },
   body: p => `<section id="planifica" class="visit-planner" aria-labelledby="visit-planner-title">
   <h2 id="visit-planner-title">Antes de subir al valle</h2>
-  <div class="visit-planner-grid">
-    <a href="#mapa"><h3>Mapa del parque</h3><p>Ubícate dentro del valle y consulta el mapa en PDF.</p></a>
-    <a href="#reglamento"><h3>Normas de visita</h3><p>Revisa cómo recorrer los senderos y proteger las vegas.</p></a>
-    <a href="#documentos"><h3>Guías y protocolos</h3><p>Consulta el equipo recomendado y los documentos para grupos.</p></a>
-    <a href="#clima-y-acceso"><h3>Clima y acceso</h3><p>Consulta el pronóstico y confirma las condiciones antes de salir.</p></a>
-  </div>
+  <nav class="visit-planner-grid" aria-label="Preparar la visita">
+    <a href="#mapa"><strong>Mapa del parque</strong><span>Ubica los senderos</span></a>
+    <a href="#reglamento"><strong>Normas de visita</strong><span>Cuida el territorio</span></a>
+    <a href="#documentos"><strong>Guías y protocolos</strong><span>Descarga los PDF</span></a>
+    <a href="#clima-y-acceso"><strong>Clima y acceso</strong><span>Consulta el pronóstico</span></a>
+  </nav>
+  <p id="tarifas" class="visit-prices-link"><a class="text-link" href="${p}index.html#tarifas">Ver tarifas de entrada y alojamiento →</a></p>
+  <aside class="visit-weather" id="clima-y-acceso" aria-labelledby="visit-weather-title">
+    <h3 id="visit-weather-title">Clima y acceso</h3>
+    <p>Confirma las condiciones de acceso con el parque antes de salir.</p>
+    <div class="visit-weather-links">
+      <a class="text-link" href="https://www.mountain-forecast.com/peaks/Nevado-Juncal/forecasts/3500">Pronóstico de montaña ↗</a>
+      <a class="text-link" href="https://www.instagram.com/pasoloslibertadores/">Novedades de Los Libertadores ↗</a>
+    </div>
+  </aside>
 </section>
-<section id="tarifas">
-  <div class="center-head"><p class="eyebrow" data-reveal>Tarifas</p><h2 data-reveal>Precios por persona</h2><p data-reveal>La entrada al parque se paga aparte del alojamiento.</p></div>
-  <div class="price-cols">
-    <div class="price-list" data-reveal><h3>Entrada por el día</h3>
-      <div class="price-row"><span class="name">Adulto</span><span class="dots"></span><span class="amount">$8.000</span></div>
-      <div class="price-row"><span class="name">Niño<small>hasta 12 años</small></span><span class="dots"></span><span class="amount">$4.000</span></div>
-      <p class="price-note"><b>Residentes de las 10 comunas de San Felipe y Los Andes:</b> 25% de descuento en la entrada adulto, presentando un documento que acredite residencia.</p></div>
-    <div class="price-list" data-reveal style="--d:100ms"><h3>Pernoctar</h3>
-      <div class="price-row"><span class="name">Camping Los Hornitos<small>en la entrada del parque</small></span><span class="dots"></span><span class="amount">$5.000 <em>/ noche</em></span></div>
-      <div class="price-row"><span class="name">Camping Las Morrenas<small>a 7 km de la entrada</small></span><span class="dots"></span><span class="amount">$3.500 <em>/ noche</em></span></div>
-      <div class="price-row"><span class="name">Camping niños<small>hasta 12 años</small></span><span class="dots"></span><span class="amount">$2.500 <em>/ noche</em></span></div>
-      <div class="price-row"><span class="name">Backcountry<small>zonas no habilitadas</small></span><span class="dots"></span><span class="amount">$2.000 <em>/ noche</em></span></div>
-      <div class="price-row"><span class="name">Refugio del Arriero<small>habitación hasta 3 personas · comedor con cocina, gas y vajilla · check-in 15:00, check-out 12:00</small></span><span class="dots"></span><span class="amount">$50.000</span></div></div>
-  </div>
-  <div class="prices-cta" data-reveal><a class="button dark" href="mailto:info@parqueandinojuncal.cl" data-magnetic><span class="magnetic-label">Consultar disponibilidad</span></a></div>
-</section>
-<section id="empresas" class="prose" style="margin-top:100px">
-  <h2 data-reveal>Empresas, fotografía comercial y drones</h2>
-  <p data-reveal>Toda empresa que visite el parque con fines de lucro, turísticos o audiovisuales, debe avisar con al menos tres días de anticipación. Sin ese aviso, se le puede negar la entrada.</p>
-  <div class="callout" data-reveal><b>Drones, filmación y fotografía comercial están prohibidos</b> salvo con un permiso especial de la Administración, solicitado con anticipación a <a href="mailto:info@parqueandinojuncal.cl">info@parqueandinojuncal.cl</a>.</div>
-</section>
-<section id="como-llegar" class="prose" style="margin-top:100px">
+${parkMap(p)}
+<section id="como-llegar" class="prose visit-directions">
   <h2 data-reveal>Cómo llegar</h2>
   <p data-reveal>El refugio de Los Hornitos, sede del parque, está a 9 kilómetros de la ruta CH-60 a Mendoza, camino a Portillo, en la V Región. Por lo general los autos bajos llegan en verano; el camino es público y su estado depende del clima.</p>
   <p data-reveal>En transporte público: bus o colectivo a Río Blanco, luego hasta la Curva Cero y 9 km a pie por camino de ripio.</p>
@@ -345,46 +339,32 @@ out.push(page('visita.html', {
   <h3 data-reveal>Horarios</h3>
   <p data-reveal>Lunes a viernes de 8:00 a 20:00; sábados y domingos de 7:00 a 20:00, cuando se abre y se cierra la barrera sobre el Estero Mardones. El parque cierra en invierno: la nieve lo cubre de junio a septiembre.</p>
 </section>
-${parkMap(p)}
 <section id="documentos" class="visit-resources" aria-labelledby="visit-docs-title">
-  <p class="eyebrow">Prepara tu visita</p>
   <h2 id="visit-docs-title">Documentos para la visita</h2>
-  <aside class="visit-weather" id="clima-y-acceso" aria-labelledby="visit-weather-title">
-    <div>
-      <h3 id="visit-weather-title">Clima y acceso</h3>
-      <p>Confirma las condiciones de acceso con el parque antes de salir.</p>
-    </div>
-    <div class="visit-weather-links">
-      <a class="text-link" href="https://www.mountain-forecast.com/peaks/Nevado-Juncal/forecasts/3500">Pronóstico de montaña ↗</a>
-      <a class="text-link" href="https://www.instagram.com/pasoloslibertadores/">Novedades de Los Libertadores ↗</a>
-    </div>
-  </aside>
-  <div class="visit-doc-grid">
-    <article class="visit-doc-card">
-      <h3>Voy a visitar el parque</h3>
-      <p>Prepara tu equipo y revisa las recomendaciones antes de partir.</p>
-      <a href="https://ugc.production.linktr.ee/7f3f35e3-4e33-4f26-b376-884680aab317_INFO-PAJ.pdf">Recomendaciones para la visita <span>PDF</span></a>
-      <a href="https://ugc.production.linktr.ee/260522b5-c53d-4c0f-88db-fa958042431e_INFORMATION.pdf" lang="en">Visitor information <span>PDF</span></a>
-    </article>
-    <article class="visit-doc-card">
-      <h3>Organizo una visita grupal</h3>
-      <p>Revisa el protocolo para organizar la llegada de tu grupo.</p>
-      <a href="https://ugc.production.linktr.ee/7ebb94e8-b508-4738-ac9e-e24174b11ce2_Protocolo-de-seguridad-grupos-de-turismo.pdf">Protocolo para grupos <span>PDF</span></a>
-    </article>
-    <article class="visit-doc-card">
-      <h3>Voy a hacer montañismo</h3>
-      <p>Consulta el procedimiento para ascensiones o sectores fuera de los senderos habilitados.</p>
-      <a href="https://ugc.production.linktr.ee/c2e2c24a-333d-464c-a0e1-785eb393fd02_Protocolo-para-Backcountry.pdf">Protocolo de montañismo <span>PDF</span></a>
-    </article>
-    <article class="visit-doc-card">
-      <h3>Quiero conocer el parque</h3>
-      <p>Conoce la historia del parque y ubica los principales puntos del valle.</p>
-      <a href="https://ugc.production.linktr.ee/ea40d57b-f276-49b8-9374-7e9f19a90149_Folleto-PAJ-digital.pdf">Folleto del parque <span>PDF</span></a>
-      <a href="#mapa">Mapa del valle <span aria-hidden="true">↑</span></a>
-    </article>
-  </div>
+  <ul class="visit-downloads">
+    <li>
+      <div><h3>Recomendaciones para la visita</h3><p>Español · Preparación y recomendaciones</p></div>
+      <a class="visit-download" href="${p}assets/documentos/recomendaciones-visita.pdf" download aria-label="Descargar PDF: Recomendaciones para la visita"><span aria-hidden="true">↓</span> Descargar PDF</a>
+    </li>
+    <li lang="en">
+      <div><h3>Visitor information</h3><p>English · Visitor guide</p></div>
+      <a class="visit-download" href="${p}assets/documentos/visitor-information-en.pdf" download aria-label="Download PDF: Visitor information"><span aria-hidden="true">↓</span> Download PDF</a>
+    </li>
+    <li>
+      <div><h3>Protocolo para grupos</h3><p>Español · Visitas grupales</p></div>
+      <a class="visit-download" href="${p}assets/documentos/protocolo-grupos.pdf" download aria-label="Descargar PDF: Protocolo para grupos"><span aria-hidden="true">↓</span> Descargar PDF</a>
+    </li>
+    <li>
+      <div><h3>Protocolo de montañismo</h3><p>Español · Ascensiones y sectores no habilitados</p></div>
+      <a class="visit-download" href="${p}assets/documentos/protocolo-montanismo.pdf" download aria-label="Descargar PDF: Protocolo de montañismo"><span aria-hidden="true">↓</span> Descargar PDF</a>
+    </li>
+    <li>
+      <div><h3>Folleto del parque</h3><p>Español · Historia y conservación</p></div>
+      <a class="visit-download" href="${p}assets/documentos/folleto-juncal.pdf" download aria-label="Descargar PDF: Folleto del parque"><span aria-hidden="true">↓</span> Descargar PDF</a>
+    </li>
+  </ul>
 </section>
-<section id="reglamento" class="prose" style="margin-top:100px">
+<section id="reglamento" class="prose visit-rules">
   <h2 data-reveal>Reglamento</h2>
   <p data-reveal>Este ecosistema altoandino, en la cabecera del río Aconcagua, es un lugar único. Para que muchas personas puedan disfrutarlo, te pedimos respetar estas normas.</p>
   <ul data-reveal>
@@ -408,6 +388,11 @@ ${parkMap(p)}
     <li>El virus hanta está presente en la zona: no entres a las construcciones abandonadas.</li>
     <li>El acceso al glaciar lo otorgan gentilmente los propietarios vecinos: es un privilegio que debemos cuidar.</li>
   </ul>
+</section>
+<section id="empresas" class="prose visit-business">
+  <h2 data-reveal>Empresas, fotografía comercial y drones</h2>
+  <p data-reveal>Toda empresa que visite el parque con fines de lucro, turísticos o audiovisuales, debe avisar con al menos tres días de anticipación. Sin ese aviso, se le puede negar la entrada.</p>
+  <div class="callout" data-reveal><b>Drones, filmación y fotografía comercial están prohibidos</b> salvo con un permiso especial de la Administración, solicitado con anticipación a <a href="mailto:info@parqueandinojuncal.cl">info@parqueandinojuncal.cl</a>.</div>
 </section>`
 }));
 
@@ -454,7 +439,7 @@ out.push(actividadPagina('camping', `
   <div class="trail" data-reveal><div class="tags"><span>$3.500 por noche</span><span>A 7 km de la entrada</span></div><h3>Las Morrenas</h3><p>En la planicie dentro del roquerío, protegida del viento, cerca del Estero Monos de Agua y después del cerco. Las carpas van a 50 metros al suroeste del sendero. El agua se toma del estero, nunca del humedal.</p></div>
   <div class="trail" data-reveal><div class="tags"><span>Backcountry</span><span>Solo expertos</span></div><h3>Las Canchitas</h3><p>Unas pircas al norte del sendero, al llegar a la ampliación del valle. No acampes cerca del humedal ni lo pises.</p></div>
 </div>
-<p data-reveal>En época de deshielo, entre enero y mediados de marzo, el agua de los esteros arrastra sedimento: conviene traer bidones. También puedes alojar en el Refugio del Arriero. Revisa las <a href="../visita.html#tarifas">tarifas</a>.</p>`,
+<p data-reveal>En época de deshielo, entre enero y mediados de marzo, el agua de los esteros arrastra sedimento: conviene traer bidones. También puedes alojar en el Refugio del Arriero. Revisa las <a href="../index.html#tarifas">tarifas</a>.</p>`,
   { lead: 'Tres sectores para dormir bajo el cielo de la cordillera.' }));
 
 out.push(actividadPagina('flora-y-fauna', `

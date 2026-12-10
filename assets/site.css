@@ -24,7 +24,8 @@ h1, h2, h3 { font-family: var(--editorial); font-weight: 700; text-wrap: balance
 .utility-inner a:focus-visible { outline: 1px solid currentColor; outline-offset: 2px }
 @media (max-width: 900px) {
   :root { --utility-height: 44px }
-  .utility-inner { width: calc(100% - 24px); justify-content: space-evenly; gap: 8px }
+  .utility-inner { width: calc(100% - 16px); justify-content: space-evenly; gap: 5px }
+  .utility-inner a { font-size: clamp(.72rem, 3.5vw, .8125rem) }
 }
 
 /* ───────── Barra: nace integrada; a los 72px se desprende como cápsula de vidrio ───────── */
@@ -230,8 +231,9 @@ h2 { font-size: clamp(32px, 3.6vw, 50px); line-height: 1.12; letter-spacing: -.0
 .conservation-photo { position: absolute; inset: -12% 0; z-index: -2; background: url('https://parqueandinojuncal.cl/wp-content/uploads/2017/02/DSC_0057-Paris-C-Oct-2016_edit.jpg') center / cover; will-change: transform }
 .conservation::before { content: ''; position: absolute; inset: 0; z-index: -1;
   background:
-    linear-gradient(180deg, var(--paper) 0, #b6bab2 7px, #59645fef 23px, #32423d9c 55px, #32423d00 140px,
-      #32423d00 calc(100% - 134px), #32423da6 calc(100% - 56px), #59645ff0 calc(100% - 22px), #b6bab2 calc(100% - 7px), var(--paper) 100%),
+    linear-gradient(180deg, var(--paper) 0, #f6f4eef4 16px, #f6f4eec4 48px, #f6f4ee77 90px, #f6f4ee23 144px, #f6f4ee00 192px,
+      #f6f4ee00 calc(100% - 176px), #f6f4ee23 calc(100% - 134px), #f6f4ee77 calc(100% - 82px),
+      #f6f4eec4 calc(100% - 44px), #f6f4eef4 calc(100% - 14px), var(--paper) 100%),
     radial-gradient(ellipse 60% 52% at 50% 50%, #0d221c8c, #0d221c40 70%, #0d221c1a) }
 .conservation .eyebrow { color: #f1d9a8; text-shadow: 0 1px 8px #0006 }
 .conservation h2 { max-width: 21ch; margin-inline: auto; font-size: clamp(36px, 4.8vw, 62px); text-shadow: 0 2px 24px #0005 }
@@ -877,13 +879,20 @@ html.veil-arrive::before { content: ''; position: fixed; inset: 0; z-index: 998;
 @media (prefers-reduced-motion: reduce) { .hero:not(.hero--page) .hero-content, .hero-controls { transition: none } }
 
 
-.visit-planner { margin-bottom: clamp(60px, 9vw, 110px) }
-.visit-planner h2 { font-size: clamp(29px, 4vw, 44px); margin-bottom: 24px }
-.visit-planner-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 12px }
-.visit-planner-grid a { display: block; padding: 18px 20px; border: 1px solid var(--line); border-radius: 14px; background: #fffdf8 }
-.visit-planner-grid a:hover, .visit-planner-grid a:focus-visible { border-color: var(--forest); box-shadow: 0 0 0 1px var(--forest) }
-.visit-planner-grid h3 { font-size: 19px; line-height: 1.25; margin-bottom: 6px }
-.visit-planner-grid p { color: var(--body); font-size: 15px; line-height: 1.5 }
+.hero-visit-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 49% }
+.hero--visit .hero-wash { background: linear-gradient(180deg, #0e232880, #132724ad 52%, #2539366e 78%, var(--paper) 100%) }
+.hero-photo-credit { position: absolute; right: max(16px, calc((100% - 1200px) / 2)); bottom: 55px;
+  color: #fff; background: #16302add; padding: 3px 10px; border-radius: 7px; font-size: .6875rem }
+.hero-photo-credit a { text-decoration: underline; text-underline-offset: 2px }
+.visit-planner { max-width: 960px; margin: 0 auto clamp(38px, 6vw, 72px); text-align: center }
+.visit-planner h2 { font-size: clamp(30px, 4.2vw, 50px); line-height: 1.1; margin-bottom: 24px }
+.visit-planner-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px }
+.visit-planner-grid a { display: flex; flex-direction: column; justify-content: center; align-items: center;
+  min-height: 86px; padding: 12px 8px; border: 1px solid #dce4da; border-radius: 14px; background: #edf0e8 }
+.visit-planner-grid a:hover, .visit-planner-grid a:focus-visible { background: #dfe9df; outline: 1px solid var(--forest); outline-offset: 1px }
+.visit-planner-grid strong { font: 700 clamp(15px, 1.9vw, 18px)/1.25 var(--editorial); margin-bottom: 4px }
+.visit-planner-grid span { color: var(--body); font-size: .8125rem; line-height: 1.35 }
+.visit-prices-link { margin: 16px 0 26px; color: var(--forest) }
 
 /* Mapa del parque y guías para la visita */
 .park-map {
@@ -893,14 +902,17 @@ html.veil-arrive::before { content: ''; position: fixed; inset: 0; z-index: 998;
 .park-map--home { display: block; width: min(1440px, calc(100% - 2 * clamp(20px, 6vw, 80px))) }
 .park-map--home .park-map-intro { margin-bottom: 24px }
 .park-map--home h2 { font-size: clamp(40px, 6vw, 86px); margin: 0; text-wrap: initial }
-.park-map--home .park-map-preview { max-width: none }
-.park-map--home .park-map-open { padding: 0; overflow: hidden; border-radius: 10px }
+.park-map--home .park-map-preview, .park-map--visit .park-map-preview { max-width: none }
+.park-map--home .park-map-open, .park-map--visit .park-map-open { padding: 0; overflow: hidden; border-radius: 10px }
 @media (min-width: 761px) {
-  .park-map--home .park-map-preview img { aspect-ratio: 16 / 9; object-fit: cover; object-position: center 73%; border-radius: 0 }
+  .park-map--home .park-map-preview img, .park-map--visit .park-map-preview img { aspect-ratio: 16 / 9; object-fit: cover; object-position: center 73%; border-radius: 0 }
 }
 .park-map-intro .eyebrow, .visit-resources .eyebrow { color: var(--forest); margin-bottom: 8px }
 .park-map h2, .visit-resources h2 { font-size: clamp(32px, 4.3vw, 55px); line-height: 1.08; margin-bottom: 16px }
 .park-map-intro > p:not(.eyebrow) { color: var(--body); max-width: 45ch }
+.park-map--visit { display: block; max-width: 1050px; margin-inline: auto }
+.park-map--visit .park-map-intro { text-align: center; margin-bottom: 24px }
+.park-map--visit .park-map-intro > p:not(.eyebrow) { margin-inline: auto }
 .park-map-links, .visit-weather-links { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 18px }
 .park-map-links .text-link, .visit-weather-links .text-link { color: var(--forest) }
 .park-map-preview { margin: 0; max-width: 500px; width: 100%; justify-self: center }
@@ -936,32 +948,25 @@ html.veil-arrive::before { content: ''; position: fixed; inset: 0; z-index: 998;
 .park-map-scroll.is-zoomed img { width: var(--map-width); max-width: none; margin-inline: 0 }
 html:has(.park-map-dialog[open]) { overflow-y: hidden }
 
-.visit-resources { margin-top: clamp(60px, 8vw, 100px) }
-.visit-weather {
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-  gap: 10px 24px; margin-block: 22px; padding: clamp(16px, 3vw, 28px); border-radius: 14px; background: var(--glacier);
-}
+.visit-directions, .visit-rules, .visit-business, .visit-resources { margin-top: clamp(58px, 8vw, 100px) }
+.visit-directions h2, .visit-rules h2, .visit-business h2, .visit-resources h2 { text-align: center }
+.visit-weather { padding: 16px 18px; border-radius: 14px; background: var(--glacier) }
 .visit-weather h3 { font-size: 21px; line-height: 1.2; margin-bottom: 4px }
-.visit-weather-links { margin-top: 0 }
-.visit-doc-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px }
-.visit-doc-card {
-  display: flex; flex-direction: column; padding: clamp(16px, 3vw, 28px); border: 1px solid var(--line);
-  border-top: 3px solid var(--forest); border-radius: 14px; background: #fffdf8;
-}
-.visit-doc-card:nth-child(2) { border-top-color: var(--ochre) }
-.visit-doc-card:nth-child(3) { border-top-color: #6b9296 }
-.visit-doc-card:nth-child(4) { border-top-color: var(--body) }
-.visit-doc-card h3 { font-size: clamp(20px, 2.6vw, 29px); line-height: 1.15 }
-.visit-doc-card p { color: var(--body); margin: 8px 0 14px }
-.visit-doc-card a {
-  display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px;
-  padding-block: 8px; border-top: 1px solid var(--line); color: var(--forest);
-}
-.visit-doc-card a:first-of-type { margin-top: auto }
-.visit-doc-card a:hover, .visit-doc-card a:focus-visible { text-decoration: underline; text-underline-offset: .2em }
-.visit-doc-card a span { flex: none; color: var(--ink); background: var(--soft); border-radius: 6px; padding: 2px 7px; font-size: .75rem }
-
+.visit-weather-links { justify-content: center; margin-top: 8px }
+.visit-downloads { max-width: 820px; margin: 24px auto 0; padding: 0; list-style: none; border-top: 1px solid var(--line) }
+.visit-downloads li { display: flex; justify-content: space-between; align-items: center; gap: 12px 20px;
+  padding: 15px 10px; border-bottom: 1px solid var(--line) }
+.visit-downloads h3 { font-size: clamp(17px, 2vw, 22px); line-height: 1.25; text-wrap: initial }
+.visit-downloads p { color: var(--body); font-size: .875rem; margin-top: 3px }
+.visit-download { min-height: 44px; padding: 8px 15px; background: var(--forest); color: #fff;
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px; border-radius: 9px; font-weight: 600; flex: none }
+.visit-download:hover, .visit-download:focus-visible { background: var(--ink); text-decoration: underline }
 @media (max-width: 760px) {
-  .park-map, .visit-doc-grid { grid-template-columns: minmax(0, 1fr) }
+  .park-map { grid-template-columns: minmax(0, 1fr) }
+  .visit-planner-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) }
   .park-map-crop-note { display: none }
+}
+@media (max-width: 480px) {
+  .visit-downloads li { flex-direction: column; align-items: stretch }
+  .visit-download { align-self: flex-start }
 }
