@@ -30,7 +30,7 @@ jobs:
           done
           cp -r actividades noticias _site/
           cp assets/{ave-juncal.js,logo-juncal-blanco.svg,logo-juncal-data.js,noticias-data.js,site.css,site.js,mapa-juncal.webp,mapa-juncal-detalle.webp,mapa-interactivo.js,cartografia-juncal.geojson,relieve-juncal.webp,nevado-juncal-1100.webp,nevado-juncal-2400.webp} _site/assets/
-          cp -r assets/fonts assets/documentos assets/maplibre _site/assets/
+          cp -r assets/fonts assets/documentos assets/maplibre assets/cabeceras _site/assets/
           touch _site/.nojekyll
       - uses: actions/configure-pages@v5
       - name: Nombrar el paquete de esta ejecución

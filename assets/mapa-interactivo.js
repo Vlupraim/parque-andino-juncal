@@ -10,6 +10,7 @@
   const locations = legend.querySelector('[data-atlas-places]');
   const detail = legend.querySelector('[data-atlas-detail]');
   const checkboxes = [...legend.querySelectorAll('[data-atlas-layer]')];
+  const viewSwitch = section.querySelector('[data-atlas-switch]');
   const extent = [
     [-70.2685546875, -32.805744732906874],
     [-69.9609375, -32.805744732906874],
@@ -45,6 +46,7 @@
     canvas.setAttribute('aria-hidden', 'true');
     canvas.inert = true;
     legend.hidden = true;
+    viewSwitch.hidden = true;
     for (const item of section.querySelectorAll('[data-atlas-fallback]')) item.hidden = false;
     status.textContent = 'Mapa interactivo no disponible. Puedes ampliar el mapa original.';
   }
@@ -150,13 +152,24 @@
           }
         });
       }
-      viewport.classList.add('atlas-ready');
-      canvas.removeAttribute('aria-hidden');
-      canvas.inert = false;
+      function setView(interactive) {
+        viewport.classList.toggle('atlas-ready', interactive);
+        viewport.classList.toggle('atlas-original-view', !interactive);
+        canvas.setAttribute('aria-hidden', String(!interactive));
+        canvas.inert = !interactive;
+        for (const item of section.querySelectorAll('[data-atlas-fallback]')) item.hidden = interactive;
+        legend.hidden = !interactive;
+        for (const button of viewSwitch.querySelectorAll('button')) {
+          button.setAttribute('aria-pressed', String((button.dataset.atlasView === 'interactive') === interactive));
+        }
+        if (interactive) map.resize();
+      }
+      for (const button of viewSwitch.querySelectorAll('button')) {
+        button.addEventListener('click', () => setView(button.dataset.atlasView === 'interactive'));
+      }
+      viewSwitch.hidden = false;
+      setView(true);
       map.getCanvas().setAttribute('aria-label', 'Mapa interactivo del valle del Juncal');
-      for (const item of section.querySelectorAll('[data-atlas-fallback]')) item.hidden = true;
-      legend.hidden = false;
-      map.resize();
       status.textContent = 'Mapa interactivo disponible. La leyenda está debajo del visor.';
     });
   }

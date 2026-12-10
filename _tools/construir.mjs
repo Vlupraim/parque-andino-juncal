@@ -49,7 +49,7 @@ const head = (p, title, description) => `<!doctype html>
 export const header = p => `<nav class="utility-bar" aria-label="Accesos rápidos">
   <div class="utility-inner">
     <a href="${p}noticias.html">Noticias</a>
-    <a href="${p}visita.html#clima-y-acceso">Clima</a>
+    <a href="${p}visita.html#planifica" aria-label="Planifica tu visita">Tu visita</a>
     <a href="${p}index.html#mapa">Mapa</a>
     <a href="${p}visita.html#documentos">Documentos</a>
     <a href="https://www.instagram.com/parqueandinojuncal/">Instagram</a>
@@ -101,11 +101,16 @@ const scripts = (p, extra = '') => `${extra}<script src="${p}assets/logo-juncal-
 </html>
 `;
 
-const hero = (p, { photo, pos = 'center', crumbs, title, lead, visitPhoto = false }) => `<section class="hero hero--page${visitPhoto ? ' hero--visit' : ''}">
-  ${visitPhoto ? `<picture class="hero-photo is-first hero-visit-photo">
+const coverSizes = { valle: [2400, 1600], cordillera: [2304, 1121], conservacion: [2400, 1600], sendero: [2400, 1800], observacion: [2056, 1536] };
+
+const hero = (p, { cover, pos = 'center', crumbs, title, lead, visitPhoto = false }) => `<section class="hero hero--page${visitPhoto ? ' hero--visit' : ''}">
+  ${visitPhoto ? `<picture class="hero-photo is-first hero-responsive-photo">
     <source media="(max-width: 760px)" srcset="${p}assets/nevado-juncal-1100.webp">
     <img src="${p}assets/nevado-juncal-2400.webp" width="2400" height="1600" alt="Vista aérea del Nevado Juncal y sus glaciares" fetchpriority="high">
-  </picture>` : `<div class="hero-photo is-first" style="background-image:url('${photo}');background-position:${pos}"></div>`}
+  </picture>` : `<picture class="hero-photo is-first hero-responsive-photo" style="--hero-focus:${pos}">
+    <source media="(max-width: 760px)" srcset="${p}assets/cabeceras/${cover}-movil.webp">
+    <img src="${p}assets/cabeceras/${cover}-web.webp" width="${coverSizes[cover][0]}" height="${coverSizes[cover][1]}" alt="" fetchpriority="high">
+  </picture>`}
   <div class="hero-wash"></div>
   <div class="hero-content">
     <p class="crumbs"><a href="${p}index.html">Inicio</a>${crumbs ? ' · ' + crumbs : ''}</p>
@@ -133,6 +138,10 @@ const parkMap = (p, home = false) => `<section id="mapa" class="park-map${home ?
     <p class="eyebrow">Mapa del parque</p>
     <h2 id="park-map-title">${home ? 'Explora el valle' : 'Oriéntate en el valle'}</h2>
 ${home ? '' : '<p>Consulta el mapa del Juncal para ubicar los senderos, las vegas y los glaciares del valle.</p>'}
+  </div>
+  <div class="atlas-view-switch" data-atlas-switch hidden role="group" aria-label="Vista del mapa">
+    <button type="button" data-atlas-view="interactive" aria-pressed="true">Mapa interactivo</button>
+    <button type="button" data-atlas-view="original" aria-pressed="false">Plano original completo</button>
   </div>
   <figure class="park-map-preview">
     <div class="atlas-frame">
@@ -173,6 +182,21 @@ ${home ? '' : '<p>Consulta el mapa del Juncal para ubicar los senderos, las vega
     <p class="atlas-note">Mapa de orientación. Confirma las condiciones de los senderos con el parque antes de salir.
       <a href="https://www.openstreetmap.org/copyright">Datos © OpenStreetMap</a> · <a href="https://registry.opendata.aws/terrain-tiles/">Relieve Mapzen / USGS</a> · <a href="${p}assets/cartografia-juncal.geojson" download>Capas GeoJSON</a>.</p>
   </div>
+  <details class="atlas-original-key" id="leyenda-original">
+    <summary>Leyenda completa del plano original</summary>
+    <div class="atlas-original-key-inner">
+      <div class="atlas-original-key-image" aria-hidden="true"><img src="${p}assets/mapa-juncal.webp" alt="" loading="lazy" decoding="async"></div>
+      <div>
+        <p>Estos son todos los símbolos del plano de Bruce Willett · SIG Patagon.</p>
+        <ul>
+          <li>Paso fronterizo</li><li>Humedal altoandino</li><li>Refugio de guardaparques</li>
+          <li>Primeros auxilios</li><li>Mirador</li><li>Hotel</li><li>Camping</li><li>Esquí</li>
+          <li>Ex-Ferrocarril Trasandino</li><li>Senderos</li><li>Sitio Ramsar Parque Andino Juncal</li>
+          <li>Glaciar de roca</li><li>Glaciar blanco</li>
+        </ul>
+      </div>
+    </div>
+  </details>
   <p class="sr-only" role="status" data-atlas-status></p>
   <script src="${p}assets/mapa-interactivo.js" defer></script>
   <dialog class="park-map-dialog" aria-labelledby="map-dialog-title">
@@ -282,11 +306,12 @@ const actividades = [
 ];
 
 // ───────── Páginas ─────────
+const activityCovers = { senderismo: 'sendero', camping: 'valle', 'flora-y-fauna': 'observacion', fotografia: 'cordillera', montanismo: 'conservacion', talleres: 'observacion' };
 const out = [];
 
 out.push(page('el-parque.html', {
   title: 'El Parque', description: 'Historia del Parque Andino Juncal, sitio Ramsar cuidado por la familia Kenrick desde 1911.',
-  hero: { photo: foto.porton, crumbs: 'El parque', title: 'Un valle que descansa', lead: 'Desde 1911 en manos de la familia Kenrick. Desde 2003, libre de minería e hidroeléctricas.' },
+  hero: { cover: 'valle', crumbs: 'El parque', title: 'Un valle que descansa', lead: 'Desde 1911 en manos de la familia Kenrick. Desde 2003, libre de minería e hidroeléctricas.' },
   body: p => `<article class="prose">
 <p class="lede" data-reveal>Bienvenidos a Parque Andino Juncal, un área protegida privada en el Valle de Aconcagua, en la V Región. Sus alturas van desde los 2.200 a más de 5.000 metros, con fácil acceso al Glaciar Juncal y a las montañas que lo rodean.</p>
 <p data-reveal>Hay numerosos esteros, humedales, glaciares de hielo y roca, y una amplia variedad de especies nativas y endémicas de flora y fauna, propias del clima mediterráneo.</p>
@@ -311,7 +336,7 @@ ${next(p, [['conservacion.html', 'Sigue con', 'Conservación', foto.pajonal], ['
 
 out.push(page('conservacion.html', {
   title: 'Conservación', description: 'Glaciares, humedales y biodiversidad del Parque Andino Juncal.',
-  hero: { photo: foto.pajonal, crumbs: 'Conservación', title: 'Agua prístina para el Aconcagua', lead: 'Dos tercios de la cuenca del río Juncal, al pie del glaciar.' },
+  hero: { cover: 'conservacion', crumbs: 'Conservación', title: 'Agua prístina para el Aconcagua', lead: 'Dos tercios de la cuenca del río Juncal, al pie del glaciar.' },
   body: p => `<article class="prose">
 <p class="lede" data-reveal>El parque representa dos tercios de la cuenca del río Juncal y está al pie del Glaciar Juncal. Tiene cerca de 24 glaciares, al menos seis humedales de importancia y numerosas fuentes de agua prístina. Por eso en 2010 recibió la protección Ramsar.</p>
 <div class="fact-grid" data-reveal>
@@ -342,17 +367,9 @@ out.push(page('visita.html', {
     <a href="#mapa"><strong>Mapa del parque</strong><span>Ubica los senderos</span></a>
     <a href="#reglamento"><strong>Normas de visita</strong><span>Cuida el territorio</span></a>
     <a href="#documentos"><strong>Guías y protocolos</strong><span>Descarga los PDF</span></a>
-    <a href="#clima-y-acceso"><strong>Clima y acceso</strong><span>Consulta el pronóstico</span></a>
+    <a href="#como-llegar"><strong>Cómo llegar</strong><span>Revisa el acceso al valle</span></a>
   </nav>
   <p id="tarifas" class="visit-prices-link"><a class="text-link" href="${p}index.html#tarifas">Ver tarifas de entrada y alojamiento →</a></p>
-  <aside class="visit-weather" id="clima-y-acceso" aria-labelledby="visit-weather-title">
-    <h3 id="visit-weather-title">Clima y acceso</h3>
-    <p>Confirma las condiciones de acceso con el parque antes de salir.</p>
-    <div class="visit-weather-links">
-      <a class="text-link" href="https://www.mountain-forecast.com/peaks/Nevado-Juncal/forecasts/3500">Pronóstico de montaña ↗</a>
-      <a class="text-link" href="https://www.instagram.com/pasoloslibertadores/">Novedades de Los Libertadores ↗</a>
-    </div>
-  </aside>
 </section>
 ${parkMap(p)}
 <section id="como-llegar" class="prose visit-directions">
@@ -361,6 +378,8 @@ ${parkMap(p)}
   <p data-reveal>En transporte público: bus o colectivo a Río Blanco, luego hasta la Curva Cero y 9 km a pie por camino de ripio.</p>
   <div class="map-frame" data-reveal style="height:380px"><iframe title="Mapa de acceso por carretera al Parque Andino Juncal" loading="lazy" src="https://www.google.com/maps?q=Parque+Andino+Juncal&amp;z=11&amp;output=embed"></iframe></div>
   <p data-reveal><a href="https://parqueandinojuncal.cl/wp-content/uploads/2017/03/Como-llegar-al-Parque-Andino-Juncal-2019-2020.pdf" target="_blank" rel="noopener">Descargar la guía «Cómo llegar» (PDF) ↗</a></p>
+  <p id="clima-y-acceso"><a href="https://www.mountain-forecast.com/peaks/Nevado-Juncal/forecasts/3500">Pronóstico de montaña</a>
+    · <a href="https://www.instagram.com/pasoloslibertadores/">Estado del paso Los Libertadores</a></p>
   <h3 data-reveal>Horarios</h3>
   <p data-reveal>Lunes a viernes de 8:00 a 20:00; sábados y domingos de 7:00 a 20:00, cuando se abre y se cierra la barrera sobre el Estero Mardones. El parque cierra en invierno: la nieve lo cubre de junio a septiembre.</p>
 </section>
@@ -423,7 +442,7 @@ ${parkMap(p)}
 
 out.push(page('actividades.html', {
   title: 'Actividades', description: 'Senderismo, camping, flora y fauna, fotografía, montañismo y educación ambiental en el Parque Andino Juncal.',
-  hero: { photo: foto.sendero, crumbs: 'Actividades', title: 'Qué hacer en el Juncal', lead: 'Todo lo que se vive en el parque, con el mínimo impacto posible.' },
+  hero: { cover: 'sendero', crumbs: 'Actividades', title: 'Qué hacer en el Juncal', lead: 'Todo lo que se vive en el parque, con el mínimo impacto posible.' },
   body: p => `<div class="card-grid">${actividades.map(([slug, nombre, texto, img], i) =>
     `<a class="photo-card" href="${p}actividades/${slug}.html" data-reveal style="--d:${i * 60}ms"><span class="bg" style="background-image:url('${img}')"></span><small>0${i + 1}</small><h3>${nombre}</h3><p>${texto}</p><span class="go">Ver más →</span></a>`).join('')}</div>`
 }));
@@ -434,7 +453,7 @@ const actividadPagina = (slug, cuerpo, h) => {
   const sig = actividades[(i + 1) % actividades.length], ant = actividades[(i + actividades.length - 1) % actividades.length];
   return page(`actividades/${slug}.html`, {
     title: nombre, description: `${nombre} en el Parque Andino Juncal.`,
-    hero: { photo: img, crumbs: `<a href="../actividades.html">Actividades</a> · ${nombre}`, title: nombre, ...h },
+    hero: { cover: activityCovers[slug], crumbs: `<a href="../actividades.html">Actividades</a> · ${nombre}`, title: nombre, ...h },
     body: p => `<article class="prose">${cuerpo}</article>
 ${next(p, [[`actividades/${ant[0]}.html`, '← Anterior', ant[1], ant[3]], [`actividades/${sig[0]}.html`, 'Siguiente →', sig[1], sig[3]]])}`
   });
@@ -512,7 +531,7 @@ out.push(actividadPagina('talleres', `
 
 out.push(page('noticias.html', {
   title: 'Noticias y prensa', description: 'Noticias del Parque Andino Juncal y lo que dice la prensa sobre el parque.',
-  hero: { photo: foto.cumbres, crumbs: 'Noticias', title: 'Noticias y prensa', lead: 'Lo que pasa en el valle y lo que se ha escrito sobre él.' },
+  hero: { cover: 'valle', crumbs: 'Noticias', title: 'Noticias y prensa', lead: 'Lo que pasa en el valle y lo que se ha escrito sobre él.' },
   body: p => `<div class="card-grid">${noticias.map((n, i) =>
     `<a class="photo-card" href="${p}noticias/${n.slug}.html" data-reveal style="--d:${i * 60}ms"><span class="bg" style="background-image:url('${n.foto}')"></span><small>${n.fecha}</small><h3>${n.titulo}</h3><p>${n.resumen}</p><span class="go">Leer →</span></a>`).join('')}</div>
 <section id="prensa" style="margin-top:110px">
@@ -526,7 +545,7 @@ noticias.forEach((n, i) => {
   const sig = noticias[(i + 1) % noticias.length];
   page(`noticias/${n.slug}.html`, {
     title: n.titulo, description: n.resumen,
-    hero: { photo: n.foto, crumbs: `<a href="../noticias.html">Noticias</a> · ${n.fecha}`, title: n.titulo },
+    hero: { cover: 'cordillera', crumbs: `<a href="../noticias.html">Noticias</a> · ${n.fecha}`, title: n.titulo },
     body: p => `<article class="prose" data-reveal>${n.cuerpo}</article>
 ${next(p, [['noticias.html', '← Volver a', 'Todas las noticias', foto.cumbres], [`noticias/${sig.slug}.html`, 'Siguiente noticia →', sig.titulo, sig.foto]])}`
   });
@@ -535,7 +554,7 @@ ${next(p, [['noticias.html', '← Volver a', 'Todas las noticias', foto.cumbres]
 
 out.push(page('apoya.html', {
   title: 'Apoya', description: 'Dona o súmate como voluntario al Parque Andino Juncal.',
-  hero: { photo: foto.voluntarios, crumbs: 'Apoya', title: 'Cuidemos juntos el valle', lead: 'El parque depende de sus visitantes, donantes y voluntarios.' },
+  hero: { cover: 'observacion', crumbs: 'Apoya', title: 'Cuidemos juntos el valle', lead: 'El parque depende de sus visitantes, donantes y voluntarios.' },
   body: p => `<div class="support-grid">
   <a class="photo-card" href="#donacion" data-reveal><span class="bg" style="background-image:url('${foto.grupo}')"></span><small>Donación</small><h3>Aporta a su futuro</h3><p>Donaciones en dinero o en bienes.</p></a>
   <a class="photo-card" href="#voluntariado" data-reveal style="--d:80ms"><span class="bg" style="background-image:url('${foto.voluntarios}')"></span><small>Voluntariado</small><h3>Trabaja en el parque</h3><p>En terreno o desde Santiago.</p></a>
@@ -557,13 +576,13 @@ out.push(page('apoya.html', {
 
 out.push(page('preguntas-frecuentes.html', {
   title: 'Preguntas frecuentes', description: 'Respuestas sobre camping, senderos, horarios y cómo llegar al Parque Andino Juncal.',
-  hero: { photo: foto.glaciar, crumbs: 'Preguntas frecuentes', title: 'Preguntas frecuentes', lead: 'Todo lo que conviene saber antes de venir.' },
+  hero: { cover: 'conservacion', crumbs: 'Preguntas frecuentes', title: 'Preguntas frecuentes', lead: 'Todo lo que conviene saber antes de venir.' },
   body: () => `<div class="faq-list">${faqs.map(([q, a], i) => `<details data-reveal${i === 0 ? ' open' : ''}><summary>${q}</summary><div class="answer">${a}</div></details>`).join('')}</div>`
 }));
 
 out.push(page('terminos.html', {
   title: 'Términos y condiciones', description: 'Términos y condiciones de visita del Parque Andino Juncal.',
-  hero: { photo: foto.valle, crumbs: 'Términos y condiciones', title: 'Términos y condiciones' },
+  hero: { cover: 'valle', crumbs: 'Términos y condiciones', title: 'Términos y condiciones' },
   body: () => `<article class="prose">
 <h2>Notas generales</h2>
 <p>El Parque Andino Juncal es un predio privado y se reserva el derecho de no permitir la entrada a visitantes cuyos fines no calcen con los del parque. Somos un sitio de conservación de la naturaleza y priorizamos las actividades relacionadas con ella por sobre el turismo.</p>
@@ -578,7 +597,7 @@ out.push(page('terminos.html', {
 // Borrador alineado con la Ley 21.719; los datos marcados como pendientes los completa el parque y lo revisa un abogado.
 out.push(page('privacidad.html', {
   title: 'Privacidad y datos personales', description: 'Cómo el Parque Andino Juncal trata los datos personales de sus visitantes, conforme a la Ley 21.719.',
-  hero: { photo: foto.pajonal, crumbs: 'Privacidad', title: 'Privacidad y datos personales', lead: 'Qué datos pedimos, para qué y cuánto tiempo los guardamos.' },
+  hero: { cover: 'conservacion', crumbs: 'Privacidad', title: 'Privacidad y datos personales', lead: 'Qué datos pedimos, para qué y cuánto tiempo los guardamos.' },
   body: () => `<article class="prose">
 <p class="legal-meta"><span><b>Versión:</b> borrador de noviembre de 2026</span><span>Pendiente de revisión legal antes de publicarse</span></p>
 <p class="lede">Pedimos solo los datos que necesitamos para recibirte en el parque con seguridad, y los tratamos conforme a la Ley 21.719 sobre protección de datos personales.</p>
