@@ -49,7 +49,7 @@ const head = (p, title, description) => `<!doctype html>
 export const header = p => `<nav class="utility-bar" aria-label="Accesos rápidos">
   <div class="utility-inner">
     <a href="${p}noticias.html">Noticias</a>
-    <a href="${p}visita.html#mapa">Mapa</a>
+    <a href="${p}index.html#mapa">Mapa</a>
     <a href="${p}visita.html#documentos">Documentos</a>
     <a href="https://www.instagram.com/parqueandinojuncal/">Instagram</a>
   </div>
@@ -121,6 +121,40 @@ function page(file, { title, description, hero: h, body }) {
   writeFileSync(join(root, file), html);
   return file;
 }
+
+const parkMapPDF = 'https://ugc.production.linktr.ee/b4ea300e-ee8f-43ed-9dcf-5b60faec66b5_Mapa-Juncal.pdf';
+const parkMap = (p, home = false) => `<section id="mapa" class="park-map${home ? ' wrap park-map--home' : ''}" aria-labelledby="park-map-title">
+  <div class="park-map-intro">
+    <p class="eyebrow">Mapa del parque</p>
+    <h2 id="park-map-title">${home ? 'Explora el valle' : 'Oriéntate en el valle'}</h2>
+    <p>Ubica los senderos, las vegas y los glaciares del Juncal. Amplía el mapa para leer su leyenda y recorrer el valle con más detalle.</p>
+    <div class="park-map-links">
+      <a class="button dark" href="${p}assets/mapa-juncal-detalle.webp" target="_blank" rel="noopener" data-map-open>Ampliar mapa</a>
+      <a class="text-link" href="${parkMapPDF}" target="_blank" rel="noopener">Abrir PDF original</a>
+      <a class="text-link" href="${p}visita.html#como-llegar">Cómo llegar</a>
+    </div>${home ? `
+    <img class="park-map-landscape" src="${foto.glaciar}" alt="Cordillera y valle del Juncal" loading="lazy" decoding="async">` : ''}
+  </div>
+  <figure class="park-map-preview">
+    <a href="${p}assets/mapa-juncal-detalle.webp" target="_blank" rel="noopener" data-map-open aria-label="Ampliar la imagen del mapa del valle">
+      <img src="${p}assets/mapa-juncal.webp" width="826" height="1150" loading="lazy" decoding="async" alt="Mapa topográfico del valle del Juncal, con senderos, humedales, glaciares y leyenda cartográfica.">
+    </a>
+    <figcaption>Cartografía de Bruce Willett · SIG Patagon</figcaption>
+  </figure>
+  <dialog class="park-map-dialog" aria-labelledby="map-dialog-title">
+    <div class="park-map-toolbar">
+      <h3 id="map-dialog-title">Mapa del valle</h3>
+      <div class="park-map-controls">
+        <button type="button" data-map-zoom="-1" aria-label="Reducir mapa">−</button>
+        <button type="button" data-map-zoom="1" aria-label="Aumentar mapa">+</button>
+        <form method="dialog"><button type="submit" autofocus>Cerrar</button></form>
+      </div>
+    </div>
+    <div class="park-map-scroll" tabindex="0" role="region" aria-label="Mapa ampliable y desplazable">
+      <img alt="Mapa detallado del valle del Juncal y su leyenda" width="2120" height="2950">
+    </div>
+  </dialog>
+</section>`;
 
 // ───────── Contenido ─────────
 const noticias = [
@@ -307,23 +341,44 @@ out.push(page('visita.html', {
   <h3 data-reveal>Horarios</h3>
   <p data-reveal>Lunes a viernes de 8:00 a 20:00; sábados y domingos de 7:00 a 20:00, cuando se abre y se cierra la barrera sobre el Estero Mardones. El parque cierra en invierno: la nieve lo cubre de junio a septiembre.</p>
 </section>
-<section id="mapa" class="prose visit-resource">
-  <h2 data-reveal>Mapa del parque</h2>
-  <p data-reveal>Consulta el mapa que publica el parque para orientarte dentro del valle. Para ubicar la entrada y revisar el trayecto hasta Los Hornitos, consulta <a href="#como-llegar">Cómo llegar</a>.</p>
-  <a class="button dark" href="https://ugc.production.linktr.ee/b4ea300e-ee8f-43ed-9dcf-5b60faec66b5_Mapa-Juncal.pdf">Abrir mapa del parque (PDF)</a>
-</section>
-<section id="documentos" class="prose visit-resource">
-  <h2 data-reveal>Documentos para la visita</h2>
-  <p data-reveal>Guías y protocolos publicados por el equipo del parque.</p>
-  <ul class="visit-docs">
-    <li><a href="https://ugc.production.linktr.ee/7f3f35e3-4e33-4f26-b376-884680aab317_INFO-PAJ.pdf">Recomendaciones para la visita <span>(PDF)</span></a></li>
-    <li><a href="https://ugc.production.linktr.ee/260522b5-c53d-4c0f-88db-fa958042431e_INFORMATION.pdf">Visitor information (English) <span>(PDF)</span></a></li>
-    <li><a href="https://ugc.production.linktr.ee/7ebb94e8-b508-4738-ac9e-e24174b11ce2_Protocolo-de-seguridad-grupos-de-turismo.pdf">Protocolo para grupos de turismo <span>(PDF)</span></a></li>
-    <li><a href="https://ugc.production.linktr.ee/c2e2c24a-333d-464c-a0e1-785eb393fd02_Protocolo-para-Backcountry.pdf">Protocolo de montañismo y sectores no habilitados <span>(PDF)</span></a></li>
-    <li><a href="https://ugc.production.linktr.ee/ea40d57b-f276-49b8-9374-7e9f19a90149_Folleto-PAJ-digital.pdf">Folleto institucional del parque <span>(PDF)</span></a></li>
-  </ul>
-  <h3 id="clima-y-acceso">Clima y acceso</h3>
-  <p>Revisa el <a href="https://www.mountain-forecast.com/peaks/Nevado-Juncal/forecasts/3500">pronóstico de montaña</a> y confirma el estado del acceso con el parque antes de salir. Si viajas por el paso fronterizo, revisa las <a href="https://www.instagram.com/pasoloslibertadores/">actualizaciones de Los Libertadores</a>.</p>
+${parkMap(p)}
+<section id="documentos" class="visit-resources" aria-labelledby="visit-docs-title">
+  <p class="eyebrow">Prepara tu visita</p>
+  <h2 id="visit-docs-title">Documentos para la visita</h2>
+  <aside class="visit-weather" id="clima-y-acceso" aria-labelledby="visit-weather-title">
+    <div>
+      <h3 id="visit-weather-title">Clima y acceso</h3>
+      <p>Confirma las condiciones de acceso con el parque antes de salir.</p>
+    </div>
+    <div class="visit-weather-links">
+      <a class="text-link" href="https://www.mountain-forecast.com/peaks/Nevado-Juncal/forecasts/3500">Pronóstico de montaña ↗</a>
+      <a class="text-link" href="https://www.instagram.com/pasoloslibertadores/">Novedades de Los Libertadores ↗</a>
+    </div>
+  </aside>
+  <div class="visit-doc-grid">
+    <article class="visit-doc-card">
+      <h3>Voy a visitar el parque</h3>
+      <p>Prepara tu equipo y revisa las recomendaciones antes de partir.</p>
+      <a href="https://ugc.production.linktr.ee/7f3f35e3-4e33-4f26-b376-884680aab317_INFO-PAJ.pdf">Recomendaciones para la visita <span>PDF</span></a>
+      <a href="https://ugc.production.linktr.ee/260522b5-c53d-4c0f-88db-fa958042431e_INFORMATION.pdf" lang="en">Visitor information <span>PDF</span></a>
+    </article>
+    <article class="visit-doc-card">
+      <h3>Organizo una visita grupal</h3>
+      <p>Revisa el protocolo para organizar la llegada de tu grupo.</p>
+      <a href="https://ugc.production.linktr.ee/7ebb94e8-b508-4738-ac9e-e24174b11ce2_Protocolo-de-seguridad-grupos-de-turismo.pdf">Protocolo para grupos <span>PDF</span></a>
+    </article>
+    <article class="visit-doc-card">
+      <h3>Voy a hacer montañismo</h3>
+      <p>Consulta el procedimiento para ascensiones o sectores fuera de los senderos habilitados.</p>
+      <a href="https://ugc.production.linktr.ee/c2e2c24a-333d-464c-a0e1-785eb393fd02_Protocolo-para-Backcountry.pdf">Protocolo de montañismo <span>PDF</span></a>
+    </article>
+    <article class="visit-doc-card">
+      <h3>Quiero conocer el parque</h3>
+      <p>Conoce la historia del parque y ubica los principales puntos del valle.</p>
+      <a href="https://ugc.production.linktr.ee/ea40d57b-f276-49b8-9374-7e9f19a90149_Folleto-PAJ-digital.pdf">Folleto del parque <span>PDF</span></a>
+      <a href="#mapa">Mapa del valle <span aria-hidden="true">↑</span></a>
+    </article>
+  </div>
 </section>
 <section id="reglamento" class="prose" style="margin-top:100px">
   <h2 data-reveal>Reglamento</h2>
@@ -555,6 +610,7 @@ writeFileSync(join(root, 'assets/noticias-data.js'), '// Generado por _tools/con
 const indexFile = join(root, 'index.html');
 let index = readFileSync(indexFile, 'utf8');
 index = index.replace(/<!-- header -->[\s\S]*?<!-- \/header -->/, `<!-- header -->\n${header('')}\n<!-- /header -->`)
+  .replace(/<!-- mapa-portada -->[\s\S]*?<!-- \/mapa-portada -->/, `<!-- mapa-portada -->\n${parkMap('', true)}\n<!-- /mapa-portada -->`)
   .replace(/<!-- footer -->[\s\S]*?<!-- \/footer -->/, `<!-- footer -->\n${footer('')}\n<!-- /footer -->`);
 writeFileSync(indexFile, index);
 

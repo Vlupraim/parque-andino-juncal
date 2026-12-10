@@ -418,3 +418,57 @@ function countUp(el) {
   watch.observe(card, { attributes: true, attributeFilter: ['class'] });
   settle();
 })();
+
+// Mapa del parque: apertura progresiva y ampliación sin cargar la imagen grande en la portada.
+(() => {
+  const section = document.querySelector('.park-map');
+  const dialog = section?.querySelector('.park-map-dialog');
+  if (typeof dialog?.showModal !== 'function') return;
+  const viewport = dialog.querySelector('.park-map-scroll');
+  const image = viewport.querySelector('img');
+  const controls = [...dialog.querySelectorAll('[data-map-zoom]')];
+  const proportions = Number(image.getAttribute('width')) / Number(image.getAttribute('height'));
+  const levels = [1, 1.6, 2.2, 3];
+  let level = 0;
+  let opener;
+
+  function resizeMap() {
+    viewport.classList.toggle('is-zoomed', level > 0);
+    const fitWidth = Math.min(viewport.clientWidth, viewport.clientHeight * proportions, 768);
+    image.style.setProperty('--map-width', fitWidth * levels[level] + 'px');
+    controls[0].setAttribute('aria-disabled', String(level === 0));
+    controls[1].setAttribute('aria-disabled', String(level === levels.length - 1));
+  }
+
+  for (const link of section.querySelectorAll('[data-map-open]')) {
+    link.setAttribute('aria-haspopup', 'dialog');
+    link.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      opener = link;
+      if (!image.hasAttribute('src')) image.src = link.href;
+      level = 0;
+      dialog.showModal();
+      resizeMap();
+      viewport.scrollTo(0, 0);
+    });
+  }
+
+  for (const button of controls) {
+    button.addEventListener('click', () => {
+      if (button.getAttribute('aria-disabled') === 'true') return;
+      const oldWidth = image.offsetWidth;
+      const oldHeight = image.offsetHeight;
+      const centerX = viewport.scrollLeft + Math.min(oldWidth, viewport.clientWidth) / 2;
+      const centerY = viewport.scrollTop + Math.min(oldHeight, viewport.clientHeight) / 2;
+      level += Number(button.dataset.mapZoom);
+      resizeMap();
+      viewport.scrollTo(
+        centerX * image.offsetWidth / oldWidth - viewport.clientWidth / 2,
+        centerY * image.offsetHeight / oldHeight - viewport.clientHeight / 2
+      );
+    });
+  }
+  addEventListener('resize', () => { if (dialog.open) resizeMap(); });
+  dialog.addEventListener('close', () => opener?.focus({ preventScroll: true }));
+})();
